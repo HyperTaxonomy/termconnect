@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<ruleset name="TermConnect">
+    <description>WordPress Coding Standards for TermConnect plugin.</description>
+
+    <file>.</file>
+
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <exclude-pattern>*/dist/*</exclude-pattern>
+    <exclude-pattern>*/build/*</exclude-pattern>
+    <!-- Local developer scripts; not shipped (see utils/package.sh). -->
+    <exclude-pattern>*/utils/*</exclude-pattern>
+
+    <arg name="extensions" value="php"/>
+    <arg name="tab-width" value="4"/>
+    <arg name="colors"/>
+    <arg value="sp"/>
+
+    <config name="minimum_wp_version" value="6.6"/>
+    <config name="testVersion" value="7.4-"/>
+
+    <rule ref="PHPCompatibilityWP"/>
+
+    <rule ref="WordPress">
+        <!-- Not a WordPress rule (Squiz). WordPress Core itself does not require
+             inline comments to end with a full stop. -->
+        <exclude name="Squiz.Commenting.InlineComment.InvalidEndChar"/>
+
+        <!-- Alignment of => and = is a formatting opinion, not correctness. -->
+        <exclude name="WordPress.Arrays.MultipleStatementAlignment"/>
+
+        <!-- Pedantic multi-line function call structure not required by WP guidelines. -->
+        <exclude name="PEAR.Functions.FunctionCallSignature"/>
+
+        <!-- Translators comments are good practice but noisy during development. -->
+        <exclude name="WordPress.WP.I18n.MissingTranslatorsComment"/>
+        <exclude name="WordPress.WP.I18n.MultipleOrderedPlaceholders"/>
+
+        <!-- The suite uses 'wordpress' as a platform slug (TermConnect link types), so
+             auto-capitalizing it to "WordPress" changes behavior. -->
+        <exclude name="WordPress.WP.CapitalPDangit"/>
+
+        <!-- Doc comments often start with the identifier they describe (a function,
+             hook or option name, such as term_exists() or htax_get_transient()), which
+             must keep its case. -->
+        <exclude name="Generic.Commenting.DocComment.ShortNotCapital"/>
+        <exclude name="Generic.Commenting.DocComment.LongNotCapital"/>
+
+        <!-- ?: is used deliberately as "if empty, use this fallback". ?? is not a
+             substitute (it only catches null), and expanding it repeats the expression. -->
+        <exclude name="Universal.Operators.DisallowShortTernary"/>
+
+        <!-- Suite convention is class-{feature}.php, not class-{prefix}-{class-name}.php. -->
+        <exclude name="WordPress.Files.FileName"/>
+
+        <!-- Direct queries are deliberate: the plugin's own tables, and set-based queries
+             on core tables that the WordPress APIs can't express efficiently. Results are
+             cached one level up (transients, the object cache) and invalidated on change;
+             wrapping each query in wp_cache_* would only add stale data. -->
+        <exclude name="WordPress.DB.DirectDatabaseQuery.DirectQuery"/>
+        <exclude name="WordPress.DB.DirectDatabaseQuery.NoCaching"/>
+
+        <!-- GET parameters only choose what to show (filters, sorting, pages) and change
+             nothing, so a nonce doesn't apply. Requests that change data (POST, AJAX)
+             still verify a nonce. -->
+        <exclude name="WordPress.Security.NonceVerification.Recommended"/>
+    </rule>
+
+    <!-- JSON request decoder that sanitizes every decoded value (keys and strings). -->
+    <rule ref="WordPress.Security.ValidatedSanitizedInput">
+        <properties>
+            <property name="customSanitizingFunctions" type="array">
+                <element value="tconn_decode_json_request"/>
+            </property>
+        </properties>
+    </rule>
+
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="termconnect"/>
+            </property>
+        </properties>
+    </rule>
+
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <properties>
+            <property name="prefixes" type="array">
+                <element value="tconn"/>
+                <element value="termconnect"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- Capabilities granted by tconn_add_capabilities() in termconnect.php. -->
+    <rule ref="WordPress.WP.Capabilities">
+        <properties>
+            <property name="custom_capabilities" type="array">
+                <element value="manage_term_links"/>
+                <element value="manage_term_delegation"/>
+                <!-- HyperTaxonomy's, checked on its Relationship Types page. -->
+                <element value="manage_hypertaxonomy_settings"/>
+            </property>
+        </properties>
+    </rule>
+</ruleset>
