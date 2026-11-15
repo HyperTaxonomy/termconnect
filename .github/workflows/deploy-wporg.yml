@@ -1,0 +1,106 @@
+# Publish a release to the WordPress.org plugin directory (SVN).
+#
+# Runs when a GitHub release is published, or by hand (Actions → Deploy to WordPress.org →
+# Run workflow) with a release tag, as a dry run by default.
+#
+# The plugin files come from utils/package.sh, the one definition of what ships: the same
+# files as the zip attached to the GitHub release. Listing assets (icon, banners,
+# screenshots) come from .wordpress-org/.
+#
+# Repository secrets: SVN_USERNAME (the WordPress.org username) and SVN_PASSWORD (the SVN
+# password generated under Account & Security in the WordPress.org profile). Until they are
+# set (before the plugin is approved on WordPress.org), a published release only gets the
+# zip attached.
+
+name: Deploy to WordPress.org
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to deploy, e.g. v1.1.0'
+        required: true
+      dry_run:
+        description: 'Dry run: build and prepare the SVN commit without committing'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wporg-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      PLUGIN_SLUG: termconnect
+      VERSION_CONSTANT: TCONN_VERSION
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+      HAS_SVN: ${{ secrets.SVN_PASSWORD != '' }}
+    steps:
+      - name: Check out the release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      # The tag, plugin header, version constant and readme must all name the same version,
+      # and the readme must have a changelog entry for it.
+      - name: Check the version
+        id: version
+        run: |
+          version="${TAG#v}"
+          header="$(sed -n 's/^ \* Version: *//p' "${PLUGIN_SLUG}.php" | head -1 | tr -d '\r')"
+          constant="$(sed -n "s/^define( '${VERSION_CONSTANT}', '\([^']*\)' );.*/\1/p" "${PLUGIN_SLUG}.php" | tr -d '\r')"
+          stable="$(sed -n 's/^Stable tag: *//p' readme.txt | head -1 | tr -d '\r')"
+          changelog="$(sed -n '/^== Changelog ==/,/^== /p' readme.txt | tr -d '\r' | grep -cx "= ${version} =" || true)"
+          echo "tag=${version} header=${header} constant=${constant} stable=${stable} changelog=${changelog}"
+          ok=1
+          [ "$header" = "$version" ]   || { echo "::error::Plugin header Version is '${header}', tag is '${TAG}'"; ok=0; }
+          [ "$constant" = "$version" ] || { echo "::error::${VERSION_CONSTANT} is '${constant}', tag is '${TAG}'"; ok=0; }
+          [ "$stable" = "$version" ]   || { echo "::error::readme.txt Stable tag is '${stable}', tag is '${TAG}'"; ok=0; }
+          [ "$changelog" -ge 1 ]       || { echo "::error::readme.txt has no '= ${version} =' changelog entry"; ok=0; }
+          [ "$ok" = 1 ]
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install gettext
+        run: sudo apt-get update -q && sudo apt-get install -y -q gettext
+
+      - name: Build the plugin package
+        run: |
+          bash utils/package.sh
+          mkdir -p build-wporg
+          unzip -q "dist/${PLUGIN_SLUG}.zip" -d build-wporg
+
+      - name: Note that WordPress.org deployment is skipped
+        if: env.HAS_SVN != 'true' && env.DRY_RUN != 'true'
+        run: echo "::notice::No SVN_PASSWORD secret, so nothing is deployed to WordPress.org."
+
+      - name: Deploy to WordPress.org
+        if: env.HAS_SVN == 'true' || env.DRY_RUN == 'true'
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
+        with:
+          dry-run: ${{ env.DRY_RUN }}
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ${{ env.PLUGIN_SLUG }}
+          VERSION: ${{ steps.version.outputs.version }}
+          BUILD_DIR: build-wporg/${{ env.PLUGIN_SLUG }}
+          ASSETS_DIR: .wordpress-org
+
+      - name: Attach the zip to the GitHub release
+        if: env.DRY_RUN != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" "dist/${PLUGIN_SLUG}.zip" --clobber
