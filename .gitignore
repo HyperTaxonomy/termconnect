@@ -92,3 +92,6 @@ uploads/
 *.map
 *.min.js.map
 *.min.css.map
+
+# Knowledge-graph output (graphify)
+graphify-out/

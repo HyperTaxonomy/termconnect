@@ -18,4 +18,4 @@ in `.distignore` beyond the folder itself.
 | `banner-1544x500.png` | Plugin page banner, retina |
 | `screenshot-1.png`, `screenshot-2.png`, ... | Screenshots, numbered to match the `== Screenshots ==` section in `readme.txt` (caption N in the readme corresponds to `screenshot-N.png`) |
 
-No assets have been added yet for this plugin.
+This plugin has both icon sizes, both banner sizes and ten screenshots.

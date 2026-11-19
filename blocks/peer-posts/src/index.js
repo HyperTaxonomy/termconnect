@@ -288,14 +288,14 @@ function Edit( { attributes, setAttributes } ) {
 					/>
 					<TextControl
 						label={ __( 'Template (style variant)', 'termconnect' ) }
-						help={ __( 'CSS class suffix added as tc-result-{template}.', 'termconnect' ) }
+						help={ __( 'CSS class suffix added as tconn-result-{template}.', 'termconnect' ) }
 						value={ template }
 						onChange={ ( val ) => setAttributes( { template: val } ) }
 					/>
 					<TextControl
 						label={ __( 'Meta line', 'termconnect' ) }
 						help={ __(
-							'Template for the meta line below each title. Tokens: {date}, {label}, {hostname}, {origin}. Leave empty to hide.',
+							'Template for the meta line below each title. Tokens: {date}, {modified}, {label}, {hostname}, {origin}, {author}. Leave empty to hide.',
 							'termconnect'
 						) }
 						value={ meta }
@@ -304,7 +304,7 @@ function Edit( { attributes, setAttributes } ) {
 					<TextControl
 						label={ __( 'Prepend HTML (per item)', 'termconnect' ) }
 						help={ __(
-							'HTML inserted before each result item. Tokens: {title}, {url}, {date}, {excerpt}, {label}, {hostname}, {origin}.',
+							'HTML inserted before each result item. Tokens: {title}, {url}, {date}, {modified}, {excerpt}, {label}, {hostname}, {origin}, {author}.',
 							'termconnect'
 						) }
 						value={ prepend }

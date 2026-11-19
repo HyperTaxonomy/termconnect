@@ -2,18 +2,18 @@
 /**
  * External Post List Shortcodes
  *
- * [tc_peer_posts] — Fetches related posts from configured WordPress peer
+ * [tconn_peer_posts] — Fetches related posts from configured WordPress peer
  * sites. HT-enabled peers receive scored requests (htax_includes/htax_term_weights,
  * plus htax_expand when peer_expand is on) and return htax_score in post responses;
  * standard WordPress peers receive standard taxonomy params and are scored
  * client-side using the same per-term weighting. When no
  * explicit remote slug is configured for a peer link type, TC auto-resolves
- * the remote term via shared external identifiers (htax_link REST param).
+ * the remote term via shared external identifiers (tconn_term_uri REST query parameter).
  * Results from all peers are merged into a single flat list ordered by orderby.
  *
- * TC_Shortcode_PeerPosts also exposes collect_posts_for_terms() so HyperTaxonomy's
+ * TConn_Shortcode_PeerPosts also exposes collect_posts_for_terms() so HyperTaxonomy's
  * generic external-posts API (htax_get_term_external_posts) can source peer/feed
- * content for [ht_related_posts] external mode.
+ * content for [htax_related_posts] external mode.
  *
  * @package TermConnect
  * @since 1.0.0
@@ -26,15 +26,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Replace template tokens in a string using normalized external post data.
  *
- * Tokens: {title}, {url}, {date}, {modified}, {excerpt}, {label}, {hostname}, {origin}.
+ * Tokens: {title}, {url}, {date}, {modified}, {excerpt}, {label}, {hostname}, {origin}, {author}.
  * All output is HTML-escaped. {label} falls back to {hostname} when no link-type label is found.
+ *
+ * @since 1.0.0
  *
  * @param string $text          Template string containing {token} placeholders.
  * @param array  $post          Normalized external post array.
  * @param array  $origin_labels Map of origin URL → link-type label (may be empty).
  * @return string
  */
-function tc_process_external_post_placeholders( string $text, array $post, array $origin_labels ): string {
+function tconn_process_external_post_placeholders( string $text, array $post, array $origin_labels ): string {
     if ( '' === $text ) {
         return '';
     }
@@ -60,43 +62,46 @@ function tc_process_external_post_placeholders( string $text, array $post, array
     }
 
     $replacements = array(
-        '{title}'    => esc_html( $post['title']   ?? '' ),
-        '{url}'      => esc_url( $post['url']       ?? '' ),
+        '{title}'    => esc_html( $post['title'] ?? '' ),
+        '{url}'      => esc_url( $post['url'] ?? '' ),
         '{date}'     => esc_html( $date ),
         '{modified}' => esc_html( $modified ),
         '{excerpt}'  => esc_html( $post['excerpt'] ?? '' ),
         '{label}'    => esc_html( $label ),
         '{hostname}' => esc_html( $hostname ),
-        '{origin}'   => esc_url( $post['origin']   ?? '' ),
-        '{author}'   => esc_html( $post['author']  ?? '' ),
+        '{origin}'   => esc_url( $post['origin'] ?? '' ),
+        '{author}'   => esc_html( $post['author'] ?? '' ),
     );
 
-    return str_replace( array_keys( $replacements ), array_values( $replacements ), $text );
+    // One pass: a value that contains a token (a remote title with "{excerpt}") stays as it is.
+    return strtr( $text, $replacements );
 }
 
 // ===========================================================================
-// [tc_peer_posts]
+// [tconn_peer_posts]
 // ===========================================================================
 
-class TC_Shortcode_PeerPosts {
+class TConn_Shortcode_PeerPosts {
 
     /**
-     * Register the [tc_peer_posts] shortcode and its load-more AJAX handlers.
+     * Register the [tconn_peer_posts] shortcode and its load-more AJAX handlers.
      *
      * @since 1.0.0
      */
     public function __construct() {
-        add_shortcode( 'tc_peer_posts', array( $this, 'shortcode_handler' ) );
-        add_action( 'wp_ajax_tc_external_load_more', array( $this, 'ajax_load_more' ) );
-        add_action( 'wp_ajax_nopriv_tc_external_load_more', array( $this, 'ajax_load_more' ) );
+        add_shortcode( 'tconn_peer_posts', array( $this, 'shortcode_handler' ) );
+        add_action( 'wp_ajax_tconn_external_load_more', array( $this, 'ajax_load_more' ) );
+        add_action( 'wp_ajax_nopriv_tconn_external_load_more', array( $this, 'ajax_load_more' ) );
     }
 
     /**
      * Shared singleton instance.
      *
-     * Lets other components (e.g. TC_Shortcode_PeerBrowse) reuse the public
+     * Lets other components (e.g. TConn_Shortcode_PeerBrowse) reuse the public
      * collect/sort/render methods without constructing a second instance, which
      * would double-register the shortcode and AJAX hooks.
+     *
+     * @since 1.0.0
      *
      * @return self
      */
@@ -110,6 +115,8 @@ class TC_Shortcode_PeerPosts {
 
     /**
      * Default attribute values shared between shortcode and block contexts.
+     *
+     * @since 1.0.0
      *
      * @return array
      */
@@ -148,6 +155,8 @@ class TC_Shortcode_PeerPosts {
     /**
      * Shortcode handler — guards singular context then delegates to fetch_and_render.
      *
+     * @since 1.0.0
+     *
      * @param array|string $atts Shortcode attributes.
      * @return string Rendered HTML or empty string.
      */
@@ -155,7 +164,7 @@ class TC_Shortcode_PeerPosts {
         if ( ! is_singular() || ! get_the_ID() ) {
             return '';
         }
-        $atts = shortcode_atts( $this->get_defaults(), $atts, 'tc_peer_posts' );
+        $atts = shortcode_atts( $this->get_defaults(), $atts, 'tconn_peer_posts' );
         return $this->fetch_and_render( get_the_ID(), $atts );
     }
 
@@ -164,6 +173,8 @@ class TC_Shortcode_PeerPosts {
      *
      * Called by shortcode_handler (after the guard) and by the Gutenberg block
      * render callback (which sets up the post context itself).
+     *
+     * @since 1.0.0
      *
      * @param int   $post_id Current post ID.
      * @param array $atts    Shortcode/block attributes (already merged with defaults).
@@ -207,6 +218,8 @@ class TC_Shortcode_PeerPosts {
      * and synonym auto-matching, feeds, and (when requested) FOAF — honoring the
      * same `$atts` (notably `platforms`, `foaf_depth`, `link_types`).
      *
+     * @since 1.0.0
+     *
      * @param int[] $term_ids Term IDs to collect for.
      * @param array $atts     Shortcode/block attributes.
      * @return array Normalized posts (unsorted).
@@ -223,25 +236,29 @@ class TC_Shortcode_PeerPosts {
      *
      * Local blending happens only here (the user-facing render path), never in
      * collect_posts_for_terms(), which feeds HyperTaxonomy's
-     * external-posts provider, which must stay peers-only so [ht_related_posts]
+     * external-posts provider, which must stay peers-only so [htax_related_posts]
      * doesn't double-count local results.
      *
-     * @param int   $post_id
-     * @param array $p Parsed attrs from parse_atts().
+     * @since 1.0.0
+     *
+     * @param int   $post_id Post ID.
+     * @param array $p       Parsed attrs from parse_atts().
      * @return array Normalized records (unsorted).
      */
     private function collect_blended( int $post_id, array $p ): array {
         $peers = $this->fetch_posts_for_atts( $post_id, $p );
         $local = ( 'all' === ( $p['scope'] ?? 'peers' ) ) ? $this->collect_local_for_post( $post_id, $p ) : array();
-        return tc_dedupe_posts_by_url( array_merge( $local, $peers ) );
+        return tconn_dedupe_posts_by_url( array_merge( $local, $peers ) );
     }
 
     /**
      * Collect local posts that share the current post's terms (excluding it),
      * normalized to the shared record shape. Used for scope="all".
      *
-     * @param int   $post_id
-     * @param array $p
+     * @since 1.0.0
+     *
+     * @param int   $post_id Post ID.
+     * @param array $p       Parsed shortcode parameters (taxonomy, per_page, max_results, ...).
      * @return array
      */
     private function collect_local_for_post( int $post_id, array $p ): array {
@@ -249,7 +266,7 @@ class TC_Shortcode_PeerPosts {
             return array();
         }
 
-        $taxonomies = ( '' !== $p['taxonomy'] ) ? array( $p['taxonomy'] ) : TC_Settings::get_enabled_taxonomies();
+        $taxonomies = ( '' !== $p['taxonomy'] ) ? array( $p['taxonomy'] ) : TConn_Settings::get_enabled_taxonomies();
 
         $tax_terms = array();
         foreach ( $taxonomies as $tax ) {
@@ -263,7 +280,7 @@ class TC_Shortcode_PeerPosts {
         }
 
         // Drop terms hidden from the current user before selecting or scoring.
-        $tax_terms = tc_filter_hidden_terms( $tax_terms );
+        $tax_terms = tconn_filter_hidden_terms( $tax_terms );
         if ( empty( $tax_terms ) ) {
             return array();
         }
@@ -271,11 +288,11 @@ class TC_Shortcode_PeerPosts {
         $limit = $p['max_results'] > 0 ? $p['max_results'] : max( 20, $p['per_page'] * 10 );
 
         // With HyperTaxonomy active, select via relationship expansion so local
-        // recall matches its archives / [ht_related_posts] (inclusion-, group-, and
+        // recall matches its archives / [htax_related_posts] (inclusion-, group-, and
         // hierarchy-related posts, not just directly-tagged ones).
-        $expansions = tc_local_term_expansions( $tax_terms );
+        $expansions = tconn_local_term_expansions( $tax_terms );
 
-        $records = tc_collect_local_posts(
+        $records = tconn_collect_local_posts(
             $tax_terms,
             $p['match'],
             $limit,
@@ -300,7 +317,7 @@ class TC_Shortcode_PeerPosts {
             $source_weights = function_exists( 'htax_get_post_term_strengths' )
                 ? htax_get_post_term_strengths( $post_id, $term_ids )
                 : array();
-            $scores = htax_get_local_post_scores( $term_ids, array(
+            $scores         = htax_get_local_post_scores( $term_ids, array(
                 'exclude'      => array( $post_id ),
                 'term_weights' => $source_weights,
             ) );
@@ -323,11 +340,13 @@ class TC_Shortcode_PeerPosts {
      * Called by both fetch_and_render() and ajax_load_more() to avoid duplicating
      * the attr-to-scalar conversion and settings reads.
      *
+     * @since 1.0.0
+     *
      * @param array $atts Already wp_parse_args'd against get_defaults().
      * @return array Typed scalars keyed by short names.
      */
     private function parse_atts( array $atts ): array {
-        $settings       = get_option( 'tc_settings', array() );
+        $settings       = get_option( 'tconn_settings', array() );
         $foaf_depth_req = max( 0, (int) $atts['foaf_depth'] );
 
         // Peer platform types to include. Empty = all supported (currently WordPress + feeds).
@@ -340,8 +359,9 @@ class TC_Shortcode_PeerPosts {
             'link_types'         => $atts['link_types'],
             'platforms'          => $platforms,
             'taxonomy'           => $atts['taxonomy'],
-            'per_page'           => max( 1, (int) $atts['per_page'] ),
-            'max_results'        => max( 0, (int) $atts['max_results'] ),
+            // Upper limits too: the load-more handler takes these from visitors' requests.
+            'per_page'           => min( 100, max( 1, (int) $atts['per_page'] ) ),
+            'max_results'        => min( 1000, max( 0, (int) $atts['max_results'] ) ),
             // -1 = no limit (empty or non-numeric); 0+ = days before / after the current post.
             'days_before'        => is_numeric( trim( (string) ( $atts['days_before'] ?? '' ) ) )
                 ? max( 0, (int) $atts['days_before'] )
@@ -378,6 +398,8 @@ class TC_Shortcode_PeerPosts {
      *
      * This is the shared core of both fetch_and_render() and ajax_load_more().
      * Returns an empty array when no tuples are configured or all fetches fail.
+     *
+     * @since 1.0.0
      *
      * @param int        $post_id Current post ID (used only when $explicit_term_ids is null).
      * @param array      $p       Parsed attrs from parse_atts().
@@ -432,11 +454,11 @@ class TC_Shortcode_PeerPosts {
         $peer_fetches = array(); // list of [ origin => string, w => float, posts => array ]
 
         foreach ( $origin_groups as $group_tuples ) {
-            $origin   = $group_tuples[0]['origin'];
-            $taxonomy = $group_tuples[0]['remote_taxonomy'];
-            $peer_site_slug  = $group_tuples[0]['peer_site_slug'];
+            $origin         = $group_tuples[0]['origin'];
+            $taxonomy       = $group_tuples[0]['remote_taxonomy'];
+            $peer_site_slug = $group_tuples[0]['peer_site_slug'];
 
-            if ( tc_external_is_blacklisted( $origin ) || ! tc_external_validate_origin( $origin ) ) {
+            if ( tconn_external_is_blacklisted( $origin ) || ! tconn_external_validate_origin( $origin ) ) {
                 continue;
             }
 
@@ -457,24 +479,28 @@ class TC_Shortcode_PeerPosts {
 
             $include_ids = array_merge( ...array_values( $term_id_map ) );
             $all_ids     = array_unique( array_merge( array_keys( $term_id_map ), $include_ids ) );
-            $is_ht       = tc_external_is_ht_enabled( $origin );
+            $is_ht       = tconn_external_is_ht_enabled( $origin );
 
             if ( $is_ht ) {
-                $posts = tc_external_fetch_scored_posts( $origin, $taxonomy, $term_id_map, $p['match'], $term_weights, $p['show_thumbnail'], $fetch_size, $p['cache_ttl'], $peer_site_slug, $p['expand'], $window );
+                $posts = tconn_external_fetch_scored_posts( $origin, $taxonomy, $term_id_map, $p['match'], $term_weights, $p['show_thumbnail'], $fetch_size, $p['cache_ttl'], $peer_site_slug, $p['expand'], $window );
             } elseif ( ! $p['require_ht'] ) {
                 // Relevance order ranks by the current post's title; otherwise newest first.
                 $keyword = 'relevance' === $this->primary_orderby_field( $p['orderby'] ) ? (string) get_the_title( $post_id ) : null;
-                $posts   = tc_external_fetch_posts( $origin, $taxonomy, $all_ids, $p['show_thumbnail'], $fetch_size, $p['cache_ttl'], $peer_site_slug, $window, $keyword );
+                $posts   = tconn_external_fetch_posts( $origin, $taxonomy, $all_ids, $p['show_thumbnail'], $fetch_size, $p['cache_ttl'], $peer_site_slug, $window, $keyword );
                 if ( 'all' === $p['match'] ) {
                     $posts = $this->filter_and_match( $posts, $and_groups );
                 }
-                $posts = tc_external_score_posts( $posts, $term_id_map, $id_to_slug, $term_weights );
+                $posts = tconn_external_score_posts( $posts, $term_id_map, $id_to_slug, $term_weights );
             } else {
                 continue;
             }
 
             // Hold this taxonomy's results for the per-peer weighted combine below.
-            $peer_fetches[] = array( 'origin' => $origin, 'w' => $w_i, 'posts' => $posts );
+            $peer_fetches[] = array(
+                'origin' => $origin,
+                'w' => $w_i,
+                'posts' => $posts,
+            );
 
             // FOAF expansion runs once per origin (on first encounter), seeded with
             // the origin already marked visited so it isn't rediscovered.
@@ -505,13 +531,15 @@ class TC_Shortcode_PeerPosts {
      * date if never updated) falls inside the window, from days_before before the
      * reference to days_after after it.
      *
+     * @since 1.0.0
+     *
      * @param int $post_id     Current post ID.
      * @param int $days_before Days before the reference date; -1 = no limit.
      * @param int $days_after  Days after the reference date; -1 = no limit.
      * @return array 'modified_after' and 'modified_before' ISO 8601 UTC dates; '' = no limit.
      */
     private function date_window( int $post_id, int $days_before, int $days_after ): array {
-        $window = tc_normalize_date_window( array() );
+        $window = tconn_normalize_date_window( array() );
         if ( $post_id <= 0 || ( $days_before < 0 && $days_after < 0 ) ) {
             return $window;
         }
@@ -540,12 +568,14 @@ class TC_Shortcode_PeerPosts {
      * none) falls inside the date window. Enforced here for feeds and for peers that
      * ignore the modified_after / modified_before parameters.
      *
+     * @since 1.0.0
+     *
      * @param array $posts  Normalized posts.
      * @param array $window From date_window(); empty bounds keep everything on that side.
      * @return array
      */
     private function filter_by_window( array $posts, array $window ): array {
-        $window = tc_normalize_date_window( $window );
+        $window = tconn_normalize_date_window( $window );
         $start  = '' !== $window['modified_after'] ? strtotime( $window['modified_after'] ) : false;
         $end    = '' !== $window['modified_before'] ? strtotime( $window['modified_before'] ) : false;
         if ( false === $start && false === $end ) {
@@ -577,6 +607,8 @@ class TC_Shortcode_PeerPosts {
      * within each peer (origin); the first record seen for a URL is the
      * representative, with only its score replaced by the combined value.
      *
+     * @since 1.0.0
+     *
      * @param array $fetches List of [ 'origin' => string, 'w' => float, 'posts' => array ].
      * @return array Combined, scored records (one per origin + URL).
      */
@@ -590,7 +622,11 @@ class TC_Shortcode_PeerPosts {
                 $w = 1.0;
             }
             if ( ! isset( $acc[ $origin ] ) ) {
-                $acc[ $origin ] = array( 'total_w' => 0.0, 'num' => array(), 'rec' => array() );
+                $acc[ $origin ] = array(
+                    'total_w' => 0.0,
+                    'num' => array(),
+                    'rec' => array(),
+                );
             }
             $acc[ $origin ]['total_w'] += $w;
 
@@ -599,7 +635,7 @@ class TC_Shortcode_PeerPosts {
                 if ( '' === $url ) {
                     continue;
                 }
-                $s_i = (float) ( $post['score'] ?? 0.0 );
+                $s_i                           = (float) ( $post['score'] ?? 0.0 );
                 $acc[ $origin ]['num'][ $url ] = ( $acc[ $origin ]['num'][ $url ] ?? 0.0 ) + ( $s_i * $w );
                 if ( ! isset( $acc[ $origin ]['rec'][ $url ] ) ) {
                     $acc[ $origin ]['rec'][ $url ] = $post;
@@ -621,38 +657,42 @@ class TC_Shortcode_PeerPosts {
 
     /**
      * Enqueue the shared post-list base stylesheet (grid layout + uniform
-     * thumbnails). Shared by [tc_peer_posts] and [tc_peer_browse].
+     * thumbnails). Shared by [tconn_peer_posts] and [tconn_peer_browse].
+     *
+     * @since 1.0.0
      */
     protected function enqueue_styles(): void {
-        if ( ! wp_style_is( 'tc-post-list', 'enqueued' ) ) {
+        if ( ! wp_style_is( 'tconn-post-list', 'enqueued' ) ) {
             wp_enqueue_style(
-                'tc-post-list',
-                TC_PLUGIN_URL . 'assets/css/tc-post-list.css',
+                'tconn-post-list',
+                TCONN_PLUGIN_URL . 'assets/css/tconn-post-list.css',
                 array(),
-                TC_VERSION
+                TCONN_VERSION
             );
         }
     }
 
     /**
      * Enqueue the load-more JS on the frontend.
+     *
+     * @since 1.0.0
      */
     protected function enqueue_scripts(): void {
-        if ( wp_script_is( 'tc-external-posts', 'enqueued' ) || wp_script_is( 'tc-external-posts', 'done' ) ) {
+        if ( wp_script_is( 'tconn-external-posts', 'enqueued' ) || wp_script_is( 'tconn-external-posts', 'done' ) ) {
             return;
         }
 
         wp_enqueue_script(
-            'tc-external-posts',
-            TC_PLUGIN_URL . 'assets/js/tc-external-posts.js',
+            'tconn-external-posts',
+            TCONN_PLUGIN_URL . 'assets/js/tconn-external-posts.js',
             array( 'jquery' ),
-            TC_VERSION,
+            TCONN_VERSION,
             true
         );
 
-        wp_localize_script( 'tc-external-posts', 'TC_ExtPosts', array(
+        wp_localize_script( 'tconn-external-posts', 'TConn_ExtPosts', array(
             'ajax_url' => admin_url( 'admin-ajax.php' ),
-            'nonce'    => wp_create_nonce( 'tc_external_load_more' ),
+            'nonce'    => wp_create_nonce( 'tconn_external_load_more' ),
         ) );
     }
 
@@ -660,28 +700,35 @@ class TC_Shortcode_PeerPosts {
      * AJAX handler: load the next page of external posts from the cache.
      *
      * Expects POST fields: post_id, offset, atts (JSON-encoded shortcode attrs).
+     *
+     * @since 1.0.0
      */
     public function ajax_load_more(): void {
-        check_ajax_referer( 'tc_external_load_more', 'nonce' );
+        check_ajax_referer( 'tconn_external_load_more', 'nonce' );
 
         $post_id = intval( wp_unslash( $_POST['post_id'] ?? 0 ) );
         $offset  = max( 0, intval( wp_unslash( $_POST['offset'] ?? 0 ) ) );
 
-        if ( ! $post_id || ! get_post( $post_id ) ) {
+        // Anyone can call this handler, so the post must be one they may read.
+        if ( ! $post_id || ! get_post( $post_id )
+            || ( ! is_post_publicly_viewable( $post_id ) && ! current_user_can( 'read_post', $post_id ) ) ) {
             wp_send_json_error( array( 'message' => __( 'Invalid post.', 'termconnect' ) ) );
             return;
         }
 
-        $raw_atts = ( isset( $_POST['atts'] ) && is_string( $_POST['atts'] ) )
-            ? tc_external_json_decode( wp_unslash( $_POST['atts'] ) )
-            : array();
-        if ( ! is_array( $raw_atts ) ) {
-            $raw_atts = array();
+        // Only the attributes the page rendered, unchanged: anyone can call this handler.
+        $raw_atts = tconn_verify_signed_atts(
+            ( isset( $_POST['atts'] ) && is_string( $_POST['atts'] ) ) ? wp_unslash( $_POST['atts'] ) : '',
+            sanitize_text_field( wp_unslash( $_POST['atts_sig'] ?? '' ) )
+        );
+        if ( null === $raw_atts ) {
+            wp_send_json_error( array( 'message' => __( 'Invalid parameters.', 'termconnect' ) ) );
+            return;
         }
 
-        $defaults    = $this->get_defaults();
-        $html_keys   = array( 'prepend', 'append', 'meta' );
-        $atts        = array();
+        $defaults  = $this->get_defaults();
+        $html_keys = array( 'prepend', 'append', 'meta' );
+        $atts      = array();
         foreach ( $defaults as $key => $default ) {
             if ( ! isset( $raw_atts[ $key ] ) ) {
                 $atts[ $key ] = $default;
@@ -696,7 +743,10 @@ class TC_Shortcode_PeerPosts {
         $all_posts = $this->collect_blended( $post_id, $p );
 
         if ( empty( $all_posts ) ) {
-            wp_send_json_success( array( 'html' => '', 'has_more' => false ) );
+            wp_send_json_success( array(
+                'html' => '',
+                'has_more' => false,
+            ) );
             return;
         }
 
@@ -719,7 +769,9 @@ class TC_Shortcode_PeerPosts {
      *
      * Groups tuples by peer_site_slug, extracts the category slug from each tuple's
      * remote_slug identifier, reads the accumulated post cache, and scores using
-     * tc_feed_score_posts(). Returns an empty array when no cached posts exist.
+     * tconn_feed_score_posts(). Returns an empty array when no cached posts exist.
+     *
+     * @since 1.0.0
      *
      * @param array[] $feed_tuples Tuples with platform='feed' from collect_tuples().
      * @return array Normalized scored posts with origin set.
@@ -737,7 +789,7 @@ class TC_Shortcode_PeerPosts {
 
         $all_posts = array();
         foreach ( $by_peer_site as $peer_site_slug => $link_type_tuples ) {
-            $posts = tc_feed_get_cached_posts( $peer_site_slug );
+            $posts = tconn_feed_get_cached_posts( $peer_site_slug );
             if ( empty( $posts ) ) {
                 continue;
             }
@@ -745,16 +797,16 @@ class TC_Shortcode_PeerPosts {
             // Build the set of category slugs this post's terms are mapped to.
             $category_slugs = array();
             foreach ( $link_type_tuples as $tuple ) {
-                $parsed = tc_feed_parse_identifier( $tuple['remote_slug'] );
+                $parsed = tconn_feed_parse_identifier( $tuple['remote_slug'] );
                 if ( '' !== $parsed['slug'] ) {
                     $category_slugs[] = $parsed['slug'];
                 }
             }
             $category_slugs = array_unique( $category_slugs );
 
-            $type      = tc_get_link_type( $peer_site_slug );
+            $type      = tconn_get_link_type( $peer_site_slug );
             $feed_url  = $type ? ( $type['uri_prefix'] ?? '' ) : '';
-            $scored    = tc_feed_score_posts( $posts, $category_slugs, 1.0, $feed_url );
+            $scored    = tconn_feed_score_posts( $posts, $category_slugs, 1.0, $feed_url );
             $all_posts = array_merge( $all_posts, $scored );
         }
 
@@ -765,6 +817,8 @@ class TC_Shortcode_PeerPosts {
      * Collect (origin, taxonomy, peer_site_slug, term_id, remote_slug) tuples from
      * the current post's terms and their link type meta.
      *
+     * @since 1.0.0
+     *
      * @param int        $post_id   Current post ID (used only when $explicit_term_ids is null).
      * @param string     $link_type_filter CSV of link type slugs to restrict to; empty = all.
      * @param string     $tax_filter Restrict to one taxonomy; empty = all.
@@ -774,8 +828,8 @@ class TC_Shortcode_PeerPosts {
      * @return array[]
      */
     public function collect_tuples( int $post_id, string $link_type_filter, string $tax_filter, ?array $explicit_term_ids = null ): array {
-        $peer_types = tc_get_platform_link_types( 'wordpress' );
-        $feed_types = tc_get_platform_link_types( 'feed' );
+        $peer_types = tconn_get_platform_link_types( 'wordpress' );
+        $feed_types = tconn_get_platform_link_types( 'feed' );
 
         if ( '' !== $link_type_filter ) {
             $allowed    = array_map( 'trim', explode( ',', $link_type_filter ) );
@@ -787,7 +841,7 @@ class TC_Shortcode_PeerPosts {
 
         // WordPress peer tuples.
         foreach ( $peer_types as $peer_site_slug => $link_type ) {
-            $origin = tc_external_get_site_origin( $link_type['uri_prefix'] );
+            $origin = tconn_external_get_site_origin( $link_type['uri_prefix'] );
             if ( '' === $origin ) {
                 continue;
             }
@@ -795,11 +849,11 @@ class TC_Shortcode_PeerPosts {
             foreach ( $this->link_type_taxonomies( $link_type, $tax_filter ) as $taxonomy ) {
                 $post_terms = $this->terms_in_taxonomy( $post_id, $taxonomy, $explicit_term_ids );
                 foreach ( $post_terms as $term_id ) {
-                    $remote_slug = tc_get_term_link_id( (int) $term_id, $peer_site_slug );
+                    $remote_slug = tconn_get_term_link_id( (int) $term_id, $peer_site_slug );
                     if ( '' === $remote_slug ) {
                         continue;
                     }
-                    $remote_taxonomy = tc_wp_peer_remote_taxonomy( $link_type, $taxonomy );
+                    $remote_taxonomy = tconn_wp_peer_remote_taxonomy( $link_type, $taxonomy );
                     $tuples[]        = array(
                         'origin'          => $origin,
                         'taxonomy'        => $taxonomy,
@@ -823,7 +877,7 @@ class TC_Shortcode_PeerPosts {
             foreach ( $this->link_type_taxonomies( $link_type, $tax_filter ) as $taxonomy ) {
                 $post_terms = $this->terms_in_taxonomy( $post_id, $taxonomy, $explicit_term_ids );
                 foreach ( $post_terms as $term_id ) {
-                    $raw_id = tc_get_term_link_id( (int) $term_id, $peer_site_slug );
+                    $raw_id = tconn_get_term_link_id( (int) $term_id, $peer_site_slug );
                     if ( '' === $raw_id ) {
                         continue;
                     }
@@ -845,7 +899,7 @@ class TC_Shortcode_PeerPosts {
         // This lets two sites share content automatically when both have the same Wikidata QID,
         // GeoNames ID, etc. on equivalent terms — without manual per-peer slug configuration.
         foreach ( $peer_types as $peer_site_slug => $link_type ) {
-            $origin = tc_external_get_site_origin( $link_type['uri_prefix'] );
+            $origin = tconn_external_get_site_origin( $link_type['uri_prefix'] );
             if ( '' === $origin ) {
                 continue;
             }
@@ -854,17 +908,17 @@ class TC_Shortcode_PeerPosts {
                 $post_terms = $this->terms_in_taxonomy( $post_id, $taxonomy, $explicit_term_ids );
                 foreach ( $post_terms as $term_id ) {
                     // Skip if this term already has an explicit remote slug for this peer.
-                    if ( '' !== tc_get_term_link_id( (int) $term_id, $peer_site_slug ) ) {
+                    if ( '' !== tconn_get_term_link_id( (int) $term_id, $peer_site_slug ) ) {
                         continue;
                     }
                     // Collect URI index for this term (covers local and delegated links).
-                    $cached = get_transient( 'tc_uris_' . $term_id );
-                    $uris   = is_array( $cached ) ? $cached : get_term_meta( $term_id, '_tc_uris' );
+                    $cached = get_transient( 'tconn_uris_' . $term_id );
+                    $uris   = is_array( $cached ) ? $cached : get_term_meta( $term_id, '_tconn_uris' );
                     $uris   = array_values( array_filter( (array) $uris, 'is_string' ) );
                     if ( empty( $uris ) ) {
                         continue;
                     }
-                    $remote_taxonomy = tc_wp_peer_remote_taxonomy( $link_type, $taxonomy );
+                    $remote_taxonomy = tconn_wp_peer_remote_taxonomy( $link_type, $taxonomy );
                     $tuples[]        = array(
                         'origin'          => $origin,
                         'taxonomy'        => $taxonomy,
@@ -891,7 +945,7 @@ class TC_Shortcode_PeerPosts {
      * @return string[]
      */
     private function link_type_taxonomies( array $link_type, string $tax_filter ): array {
-        $taxes = ! empty( $link_type['taxonomies'] ) ? $link_type['taxonomies'] : TC_Settings::get_enabled_taxonomies();
+        $taxes = ! empty( $link_type['taxonomies'] ) ? $link_type['taxonomies'] : TConn_Settings::get_enabled_taxonomies();
         if ( '' !== $tax_filter ) {
             $taxes = in_array( $tax_filter, $taxes, true ) ? array( $tax_filter ) : array();
         }
@@ -905,9 +959,11 @@ class TC_Shortcode_PeerPosts {
      * to the ones in $taxonomy. Otherwise the current post's assigned terms in
      * $taxonomy are used (the original post-driven behavior).
      *
-     * @param int        $post_id
-     * @param string     $taxonomy
-     * @param int[]|null $explicit_term_ids
+     * @since 1.0.0
+     *
+     * @param int        $post_id           Post ID.
+     * @param string     $taxonomy          Taxonomy slug.
+     * @param int[]|null $explicit_term_ids Term IDs to use instead of the post's own terms, or null.
      * @return int[]
      */
     private function terms_in_taxonomy( int $post_id, string $taxonomy, ?array $explicit_term_ids ): array {
@@ -919,11 +975,11 @@ class TC_Shortcode_PeerPosts {
                     $out[] = (int) $tid;
                 }
             }
-            return $out;
+            return tconn_filter_hidden_terms( array( $taxonomy => $out ) )[ $taxonomy ] ?? array();
         }
 
         $ids = wp_get_object_terms( $post_id, $taxonomy, array( 'fields' => 'ids' ) );
-        return is_wp_error( $ids ) ? array() : array_map( 'intval', $ids );
+        return is_wp_error( $ids ) ? array() : ( tconn_filter_hidden_terms( array( $taxonomy => $ids ) )[ $taxonomy ] ?? array() );
     }
 
     /**
@@ -938,16 +994,18 @@ class TC_Shortcode_PeerPosts {
      * Each array contains the original primary plus any promoted synonym IDs. filter_and_match()
      * uses this so that AND mode requires one match per original term, not per expanded ID.
      *
-     * @param array[] $group_tuples      Tuples sharing the same origin + remote_taxonomy.
-     * @param string  $origin
-     * @param string  $taxonomy          Remote taxonomy REST base.
-     * @param bool    $include_synonyms  Promote local synonyms to additional primary entries.
-     * @param bool    $include_related   Add non-synonym local includes as tc_includes entries.
-     * @param array   $source_strengths  Optional map of local term_id => source-post centrality
-     *                                   (0–1). Each term's weight is multiplied by its source
-     *                                   strength so the peer ranks the post's central topics
-     *                                   higher; synonyms/includes inherit their primary's factor.
-     *                                   Empty = no source weighting (e.g. peer browse / provider).
+     * @since 1.0.0
+     *
+     * @param array[] $group_tuples     Tuples sharing the same origin + remote_taxonomy.
+     * @param string  $origin           Site origin (scheme, host and port).
+     * @param string  $taxonomy         Remote taxonomy REST base.
+     * @param bool    $include_synonyms Promote local synonyms to additional primary entries.
+     * @param bool    $include_related  Add non-synonym local includes as tconn_includes entries.
+     * @param array   $source_strengths Optional map of local term_id => source-post centrality
+     *                                  (0–1). Each term's weight is multiplied by its source
+     *                                  strength so the peer ranks the post's central topics
+     *                                  higher; synonyms/includes inherit their primary's factor.
+     *                                  Empty = no source weighting (e.g. peer browse / provider).
      * @return array [ term_id_map, id_to_slug, and_groups, term_weights ]
      */
     public function resolve_term_ids(
@@ -966,7 +1024,7 @@ class TC_Shortcode_PeerPosts {
 
         foreach ( $group_tuples as $tuple ) {
             if ( '' !== $tuple['remote_slug'] ) {
-                $primary_id = tc_external_resolve_term_id( $origin, $taxonomy, $tuple['remote_slug'] );
+                $primary_id = tconn_external_resolve_term_id( $origin, $taxonomy, $tuple['remote_slug'] );
             } elseif ( ! empty( $tuple['uris'] ) ) {
                 $primary_id = $this->resolve_term_id_by_identifier( $origin, $taxonomy, $tuple['uris'] );
             } else {
@@ -988,11 +1046,11 @@ class TC_Shortcode_PeerPosts {
                 $local_tax = $lt->taxonomy;
             }
             if ( ! isset( $weight_cache[ $local_tax ] ) ) {
-                $w = ( '' !== $local_tax && function_exists( 'htax_get_relevance_weights' ) )
+                $w                          = ( '' !== $local_tax && function_exists( 'htax_get_relevance_weights' ) )
                     ? htax_get_relevance_weights( $local_tax )
                     : array();
-                $direct    = isset( $w['direct']['explicit'] ) ? (float) $w['direct']['explicit'] : 1.0;
-                $container = isset( $w['container']['explicit'] ) ? (float) $w['container']['explicit'] : 0.7;
+                $direct                     = isset( $w['direct']['explicit'] ) ? (float) $w['direct']['explicit'] : 1.0;
+                $container                  = isset( $w['container']['explicit'] ) ? (float) $w['container']['explicit'] : 0.7;
                 $weight_cache[ $local_tax ] = array(
                     'direct'    => $direct > 0 ? $direct : 1.0,
                     'container' => $container > 0 ? $container : 0.7,
@@ -1014,22 +1072,23 @@ class TC_Shortcode_PeerPosts {
                 ? ( function_exists( 'htax_get_synonym_terms' ) ? htax_get_synonym_terms( $tuple['term_id'] ) : array() )
                 : array();
             $synonym_term_ids = array_keys( $synonym_terms );
+            $visible_synonyms = tconn_filter_hidden_terms( array( $local_tax => $synonym_term_ids ) )[ $local_tax ] ?? array();
 
             // Track all remote IDs that are equivalent to this original primary for AND mode.
             $group = array( $primary_id );
 
             // Promote local synonyms to additional primary entries (scored at weight_direct).
             if ( $include_synonyms ) {
-                foreach ( $synonym_terms as $syn_term_id => $syn_term ) {
-                    $syn_slug = get_term_meta( (int) $syn_term_id, '_tc_link_' . $tuple['peer_site_slug'], true );
-                    if ( '' === $syn_slug || false === $syn_slug ) {
+                foreach ( $visible_synonyms as $syn_term_id ) {
+                    $syn_slug = tconn_get_term_link_id( (int) $syn_term_id, $tuple['peer_site_slug'] );
+                    if ( '' === $syn_slug ) {
                         continue;
                     }
-                    $syn_id = tc_external_resolve_term_id( $origin, $taxonomy, (string) $syn_slug );
+                    $syn_id = tconn_external_resolve_term_id( $origin, $taxonomy, $syn_slug );
                     if ( null === $syn_id || isset( $term_id_map[ $syn_id ] ) ) {
                         continue;
                     }
-                    $id_to_slug[ $syn_id ]   = (string) $syn_slug;
+                    $id_to_slug[ $syn_id ]   = $syn_slug;
                     $term_id_map[ $syn_id ]  = array();
                     $term_weights[ $syn_id ] = $w_direct * $src_factor;
                     $group[]                 = $syn_id;
@@ -1038,22 +1097,23 @@ class TC_Shortcode_PeerPosts {
 
             $and_groups[] = $group;
 
-            // Add non-synonym local includes as tc_includes (scored at weight_included_direct).
+            // Add non-synonym local includes as tconn_includes (scored at weight_included_direct).
             if ( $include_related ) {
                 $included = function_exists( 'htax_get_included_terms' ) ? htax_get_included_terms( $tuple['term_id'] ) : array();
-                foreach ( $included as $inc_term_id => $inc_term_obj ) {
+                $included = tconn_filter_hidden_terms( array( $local_tax => array_keys( $included ) ) )[ $local_tax ] ?? array();
+                foreach ( $included as $inc_term_id ) {
                     if ( in_array( (int) $inc_term_id, $synonym_term_ids, true ) ) {
                         continue; // Synonyms are handled above.
                     }
-                    $inc_slug = get_term_meta( (int) $inc_term_id, '_tc_link_' . $tuple['peer_site_slug'], true );
-                    if ( '' === $inc_slug || false === $inc_slug ) {
+                    $inc_slug = tconn_get_term_link_id( (int) $inc_term_id, $tuple['peer_site_slug'] );
+                    if ( '' === $inc_slug ) {
                         continue;
                     }
-                    $inc_id = tc_external_resolve_term_id( $origin, $taxonomy, (string) $inc_slug );
+                    $inc_id = tconn_external_resolve_term_id( $origin, $taxonomy, $inc_slug );
                     if ( null === $inc_id ) {
                         continue;
                     }
-                    $id_to_slug[ $inc_id ]        = (string) $inc_slug;
+                    $id_to_slug[ $inc_id ]        = $inc_slug;
                     $term_id_map[ $primary_id ][] = $inc_id;
                     if ( ! isset( $term_weights[ $inc_id ] ) ) {
                         $term_weights[ $inc_id ] = $w_container * $src_factor;
@@ -1068,40 +1128,38 @@ class TC_Shortcode_PeerPosts {
     /**
      * Resolve a remote term ID by querying a peer site for a matching identifier URI.
      *
-     * Queries /wp-json/wp/v2/{taxonomy}?htax_term_uri={uri} on the peer site for each URI
-     * in the local term's _tc_uris index (Wikidata, VIAF, custom link types, etc.).
+     * Queries /wp-json/wp/v2/{taxonomy}?tconn_term_uri={uri} on the peer site for each URI
+     * in the local term's _tconn_uris index (Wikidata, VIAF, custom link types, etc.).
      * Returns the first match found, or null if none.
      *
-     * htax_term_uri is a TC-registered query param; a peer without TC silently ignores
+     * tconn_term_uri is a TC-registered query param; a peer without TC silently ignores
      * it and returns its default, unfiltered collection instead of an error, so the
      * response can't be told apart from a real one-result match without first confirming
      * the peer runs TC.
      *
+     * @since 1.0.0
+     *
      * @param string   $origin   Peer site origin (scheme://host).
      * @param string   $taxonomy Remote taxonomy REST base.
-     * @param string[] $uris     Identifier URIs from the local term's _tc_uris index.
+     * @param string[] $uris     Identifier URIs from the local term's _tconn_uris index.
      * @return int|null Remote term ID, or null if not found.
      */
     private function resolve_term_id_by_identifier( string $origin, string $taxonomy, array $uris ): ?int {
-        if ( ! tc_external_is_tc_enabled( $origin ) ) {
+        if ( ! tconn_external_is_tconn_enabled( $origin ) ) {
             return null;
         }
-        $rest_base = tc_external_get_taxonomy_rest_base( $taxonomy );
+        $rest_base = tconn_external_get_taxonomy_rest_base( $taxonomy );
         foreach ( $uris as $uri ) {
             if ( ! is_string( $uri ) || '' === $uri ) {
                 continue;
             }
-            $url = $origin . '/wp-json/wp/v2/' . $rest_base . '?' . http_build_query( array(
-                'htax_term_uri' => $uri,
+            $url  = $origin . '/wp-json/wp/v2/' . $rest_base . '?' . http_build_query( array(
+                'tconn_term_uri' => $uri,
                 '_fields'       => 'id',
                 'per_page'      => 1,
             ) );
-            $args = tc_external_request_args( 5, tc_external_peer_headers( tc_external_is_ht_enabled( $origin ), false ) );
-            $response = wp_remote_get( $url, $args );
-            if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
-                continue;
-            }
-            $body = tc_external_json_decode( wp_remote_retrieve_body( $response ) );
+            $args = tconn_external_request_args( 5, tconn_external_peer_headers( tconn_external_is_ht_enabled( $origin ), false ) );
+            $body = tconn_external_get_json( $url, $args );
             if ( is_array( $body ) && ! empty( $body[0]['id'] ) ) {
                 return (int) $body[0]['id'];
             }
@@ -1116,6 +1174,8 @@ class TC_Shortcode_PeerPosts {
      * equivalent (an original primary plus its promoted synonyms). A post satisfies
      * one group if it has at least one member of that group in its tag_ids ∪ cat_ids.
      * A post passes the filter only when it satisfies every group.
+     *
+     * @since 1.0.0
      *
      * @param array   $posts      Normalized posts.
      * @param int[][] $and_groups Groups of equivalent remote term IDs from resolve_term_ids().
@@ -1143,15 +1203,17 @@ class TC_Shortcode_PeerPosts {
     /**
      * Recursively fetch posts from FOAF-discovered peer sites.
      *
+     * @since 1.0.0
+     *
      * @param string $origin            Site whose terms to inspect for FOAF candidates.
-     * @param array  $term_taxonomy_map [ remote_term_id => taxonomy ]
-     * @param string $match
+     * @param array  $term_taxonomy_map [ remote_term_id => taxonomy ].
+     * @param string $match             How several terms combine: 'any' or 'all'.
      * @param string $taxonomy          Taxonomy slug used when resolving FOAF term slugs.
-     * @param bool   $show_thumbnail
-     * @param int    $fetch_size
-     * @param int    $cache_ttl
+     * @param bool   $show_thumbnail    Whether to show the featured image.
+     * @param int    $fetch_size        Posts to request from each site.
+     * @param int    $cache_ttl         Cache lifetime in seconds.
      * @param int    $depth             Current recursion depth (starts at 1).
-     * @param int    $max_depth
+     * @param int    $max_depth         Deepest recursion level to follow.
      * @param array  $visited           Origins already fetched this traversal.
      * @param bool   $expand            Pass htax_expand to discovered HT peers.
      * @param array  $window            Date window from date_window(); empty = no limit.
@@ -1179,7 +1241,7 @@ class TC_Shortcode_PeerPosts {
             return array();
         }
 
-        $candidates = tc_external_get_foaf_candidates( $origin, $term_taxonomy_map, $visited );
+        $candidates = tconn_external_get_foaf_candidates( $origin, $term_taxonomy_map, $visited );
         $foaf_posts = array();
 
         foreach ( $candidates as $candidate ) {
@@ -1190,22 +1252,22 @@ class TC_Shortcode_PeerPosts {
                 continue;
             }
 
-            $peer_id = tc_external_resolve_term_id( $peer_origin, $taxonomy, $peer_slug );
+            $peer_id = tconn_external_resolve_term_id( $peer_origin, $taxonomy, $peer_slug );
             if ( null === $peer_id ) {
                 $visited[] = $peer_origin;
                 continue;
             }
 
-            $visited[]        = $peer_origin;
-            $peer_map         = array( $peer_id => array() );
-            $peer_id_to_slug  = array( $peer_id => $peer_slug );
+            $visited[]       = $peer_origin;
+            $peer_map        = array( $peer_id => array() );
+            $peer_id_to_slug = array( $peer_id => $peer_slug );
 
-            $is_ht = tc_external_is_ht_enabled( $peer_origin );
+            $is_ht = tconn_external_is_ht_enabled( $peer_origin );
             if ( $is_ht ) {
-                $posts = tc_external_fetch_scored_posts( $peer_origin, $taxonomy, $peer_map, $match, array(), $show_thumbnail, $fetch_size, $cache_ttl, '', $expand, $window );
+                $posts = tconn_external_fetch_scored_posts( $peer_origin, $taxonomy, $peer_map, $match, array(), $show_thumbnail, $fetch_size, $cache_ttl, '', $expand, $window );
             } else {
-                $posts = tc_external_fetch_posts( $peer_origin, $taxonomy, array( $peer_id ), $show_thumbnail, $fetch_size, $cache_ttl, '', $window );
-                $posts = tc_external_score_posts( $posts, $peer_map, $peer_id_to_slug, array() );
+                $posts = tconn_external_fetch_posts( $peer_origin, $taxonomy, array( $peer_id ), $show_thumbnail, $fetch_size, $cache_ttl, '', $window );
+                $posts = tconn_external_score_posts( $posts, $peer_map, $peer_id_to_slug, array() );
             }
 
             foreach ( $posts as &$post ) {
@@ -1237,8 +1299,10 @@ class TC_Shortcode_PeerPosts {
      * Peer Sites admin order — so e.g. "peer:asc,relevance:desc" ranks each
      * source's own results by its (locally-meaningful) relevance.
      *
-     * @param array  $posts
-     * @param string $orderby
+     * @since 1.0.0
+     *
+     * @param array  $posts   Posts to render.
+     * @param string $orderby Orderby string: 'field:dir' pairs separated by commas.
      * @return array
      */
     public function sort_posts( array $posts, string $orderby ): array {
@@ -1252,7 +1316,7 @@ class TC_Shortcode_PeerPosts {
         usort( $posts, function ( $a, $b ) use ( $keys, &$peer_rank ) {
             foreach ( $keys as $k ) {
                 list( $field, $dir ) = $k;
-                $cmp = 0;
+                $cmp                 = 0;
                 switch ( $field ) {
                     case 'date':
                         $cmp = strcmp( (string) ( $a['date_gmt'] ?? '' ), (string) ( $b['date_gmt'] ?? '' ) );
@@ -1304,13 +1368,15 @@ class TC_Shortcode_PeerPosts {
      * Parse a "field:dir,field:dir" orderby string into an ordered list of
      * [ field, 'asc'|'desc' ] pairs, applying per-field default directions.
      *
-     * @param string $orderby
+     * @since 1.0.0
+     *
+     * @param string $orderby Orderby string: 'field:dir' pairs separated by commas.
      * @return array<int,array{0:string,1:string}>
      */
     private function parse_orderby_keys( string $orderby ): array {
-        $valid    = array( 'peer', 'score', 'relevance', 'date', 'modified', 'title', 'foaf_depth' );
+        $valid       = array( 'peer', 'score', 'relevance', 'date', 'modified', 'title', 'foaf_depth' );
         $asc_default = array( 'title', 'peer' );
-        $keys     = array();
+        $keys        = array();
 
         foreach ( explode( ',', $orderby ) as $part ) {
             $part = trim( $part );
@@ -1319,9 +1385,9 @@ class TC_Shortcode_PeerPosts {
             }
             if ( false !== strpos( $part, ':' ) ) {
                 list( $field, $dir ) = explode( ':', $part, 2 );
-                $field = strtolower( trim( $field ) );
-                $dir   = strtolower( trim( $dir ) );
-                $dir   = ( 'asc' === $dir ) ? 'asc' : 'desc';
+                $field               = strtolower( trim( $field ) );
+                $dir                 = strtolower( trim( $dir ) );
+                $dir                 = ( 'asc' === $dir ) ? 'asc' : 'desc';
             } else {
                 $field = strtolower( $part );
                 $dir   = in_array( $field, $asc_default, true ) ? 'asc' : 'desc';
@@ -1336,7 +1402,9 @@ class TC_Shortcode_PeerPosts {
     /**
      * The primary (first) field of a multi-key orderby string, lowercased.
      *
-     * @param string $orderby
+     * @since 1.0.0
+     *
+     * @param string $orderby Orderby string: 'field:dir' pairs separated by commas.
      * @return string Field name, or '' if none.
      */
     private function primary_orderby_field( string $orderby ): string {
@@ -1349,14 +1417,16 @@ class TC_Shortcode_PeerPosts {
      * admin order (WordPress peers first, then feeds). Local posts rank ahead of
      * all peers (see peer_rank_of()).
      *
+     * @since 1.0.0
+     *
      * @return array<string,int>
      */
     private function peer_rank_map(): array {
         $map = array();
         $i   = 0;
         foreach ( array( 'wordpress', 'feed' ) as $platform ) {
-            foreach ( tc_get_platform_link_types( $platform ) as $type ) {
-                $origin = tc_external_get_site_origin( $type['uri_prefix'] ?? '' );
+            foreach ( tconn_get_platform_link_types( $platform ) as $type ) {
+                $origin = tconn_external_get_site_origin( $type['uri_prefix'] ?? '' );
                 if ( '' !== $origin && ! isset( $map[ $origin ] ) ) {
                     $map[ $origin ] = $i++;
                 }
@@ -1369,8 +1439,10 @@ class TC_Shortcode_PeerPosts {
      * Rank a record for `peer` ordering: local first (-1), then by the origin→rank
      * map, with unknown origins last.
      *
-     * @param array              $rec
-     * @param array<string,int>  $peer_rank
+     * @since 1.0.0
+     *
+     * @param array             $rec       Normalized post record.
+     * @param array<string,int> $peer_rank Rank of each peer site, keyed by origin.
      * @return int
      */
     private function peer_rank_of( array $rec, array $peer_rank ): int {
@@ -1387,14 +1459,16 @@ class TC_Shortcode_PeerPosts {
      * Used by both the full render() and the AJAX load-more handler so the
      * outer wrapper is only added on initial page load.
      *
-     * @param array  $posts
-     * @param bool   $show_thumbnail
-     * @param bool   $show_excerpt
-     * @param string $meta_tpl      Meta line template; empty = hide.
-     * @param string $prepend_tpl   Template injected before each item; empty = skip.
-     * @param string $append_tpl    Template injected after each item; empty = skip.
-     * @param string $format        'div' (article cards), 'ul'/'ol' (linked-title list items).
-     * @param string $template      Style variant class suffix (tc-result-{template}).
+     * @since 1.0.0
+     *
+     * @param array  $posts          Posts to render.
+     * @param bool   $show_thumbnail Whether to show the featured image.
+     * @param bool   $show_excerpt   Whether to show the excerpt.
+     * @param string $meta_tpl       Meta line template; empty = hide.
+     * @param string $prepend_tpl    Template injected before each item; empty = skip.
+     * @param string $append_tpl     Template injected after each item; empty = skip.
+     * @param string $format         'div' (article cards), 'ul'/'ol' (linked-title list items).
+     * @param string $template       Style variant class suffix (tconn-result-{template}).
      * @return string
      */
     public function render_items(
@@ -1416,9 +1490,9 @@ class TC_Shortcode_PeerPosts {
             foreach ( $posts as $post ) {
                 $is_local = ! empty( $post['is_local'] );
                 $rel      = $is_local ? '' : ' target="_blank" rel="noopener noreferrer"';
-                $cls      = 'tc-result-item tc-result-' . $template . ' ' . ( $is_local ? 'tc-result-local' : 'tc-result-external' );
+                $cls      = 'tconn-result-item tconn-result-' . $template . ' ' . ( $is_local ? 'tconn-result-local' : 'tconn-result-external' );
                 if ( ! empty( $post['foaf_depth'] ) ) {
-                    $cls .= ' tc-foaf-result tc-foaf-depth-' . (int) $post['foaf_depth'];
+                    $cls .= ' tconn-foaf-result tconn-foaf-depth-' . (int) $post['foaf_depth'];
                 }
                 $html .= '<li class="' . esc_attr( $cls ) . '"><a href="' . esc_url( $post['url'] ?? '' ) . '"' . $rel . '>'
                        . esc_html( $post['title'] ?? '' ) . '</a></li>';
@@ -1430,13 +1504,13 @@ class TC_Shortcode_PeerPosts {
         $origin_labels = array();
         $needs_labels  = ( '' !== $meta_tpl || '' !== $prepend_tpl || '' !== $append_tpl )
             && (
-                strpos( $meta_tpl . $prepend_tpl . $append_tpl, '{label}' )    !== false
+                strpos( $meta_tpl . $prepend_tpl . $append_tpl, '{label}' ) !== false
                 || strpos( $meta_tpl . $prepend_tpl . $append_tpl, '{hostname}' ) !== false
-                || strpos( $meta_tpl . $prepend_tpl . $append_tpl, '{origin}' )  !== false
+                || strpos( $meta_tpl . $prepend_tpl . $append_tpl, '{origin}' ) !== false
             );
         if ( $needs_labels ) {
-            foreach ( tc_get_platform_link_types( 'wordpress' ) as $link_type ) {
-                $origin = tc_external_get_site_origin( $link_type['uri_prefix'] );
+            foreach ( tconn_get_platform_link_types( 'wordpress' ) as $link_type ) {
+                $origin = tconn_external_get_site_origin( $link_type['uri_prefix'] );
                 if ( '' !== $origin ) {
                     $origin_labels[ $origin ] = $link_type['label'];
                 }
@@ -1447,19 +1521,19 @@ class TC_Shortcode_PeerPosts {
 
         foreach ( $posts as $post ) {
             $is_local   = ! empty( $post['is_local'] );
-            $item_class = 'tc-result-item tc-result-' . $template . ' ' . ( $is_local ? 'tc-result-local' : 'tc-result-external' );
+            $item_class = 'tconn-result-item tconn-result-' . $template . ' ' . ( $is_local ? 'tconn-result-local' : 'tconn-result-external' );
             if ( $post['foaf_depth'] > 0 ) {
-                $item_class .= ' tc-foaf-result tc-foaf-depth-' . (int) $post['foaf_depth'];
+                $item_class .= ' tconn-foaf-result tconn-foaf-depth-' . (int) $post['foaf_depth'];
             }
 
             $html .= '<article class="' . esc_attr( $item_class ) . '">';
 
             if ( '' !== $prepend_tpl ) {
-                $html .= tc_process_external_post_placeholders( $prepend_tpl, $post, $origin_labels );
+                $html .= tconn_process_external_post_placeholders( $prepend_tpl, $post, $origin_labels );
             }
 
             if ( $show_thumbnail && ! empty( $post['thumbnail_url'] ) ) {
-                $html .= '<div class="tc-result-thumbnail">';
+                $html .= '<div class="tconn-result-thumbnail">';
                 $html .= '<img src="' . esc_url( $post['thumbnail_url'] ) . '"';
                 if ( $post['thumbnail_width'] ) {
                     $html .= ' width="' . (int) $post['thumbnail_width'] . '"';
@@ -1471,8 +1545,8 @@ class TC_Shortcode_PeerPosts {
                 $html .= '</div>';
             }
 
-            $html .= '<div class="tc-result-content">';
-            $html .= '<h3 class="tc-result-title">';
+            $html .= '<div class="tconn-result-content">';
+            $html .= '<h3 class="tconn-result-title">';
             if ( $is_local ) {
                 $html .= '<a href="' . esc_url( $post['url'] ) . '">';
             } else {
@@ -1482,17 +1556,17 @@ class TC_Shortcode_PeerPosts {
             $html .= '</a></h3>';
 
             if ( '' !== $meta_tpl ) {
-                $html .= '<div class="tc-result-meta">' . tc_process_external_post_placeholders( $meta_tpl, $post, $origin_labels ) . '</div>';
+                $html .= '<div class="tconn-result-meta">' . tconn_process_external_post_placeholders( $meta_tpl, $post, $origin_labels ) . '</div>';
             }
 
             if ( $show_excerpt && ! empty( $post['excerpt'] ) ) {
-                $html .= '<div class="tc-result-excerpt">' . esc_html( $post['excerpt'] ) . '</div>';
+                $html .= '<div class="tconn-result-excerpt">' . esc_html( $post['excerpt'] ) . '</div>';
             }
 
             $html .= '</div>';
 
             if ( '' !== $append_tpl ) {
-                $html .= tc_process_external_post_placeholders( $append_tpl, $post, $origin_labels );
+                $html .= tconn_process_external_post_placeholders( $append_tpl, $post, $origin_labels );
             }
 
             $html .= '</article>';
@@ -1504,16 +1578,18 @@ class TC_Shortcode_PeerPosts {
     /**
      * Render the full post list wrapper, items, and optional load-more button.
      *
-     * @param array  $posts
-     * @param string $extra_class   Extra CSS class on the wrapper.
-     * @param bool   $show_thumbnail
-     * @param bool   $show_excerpt
-     * @param string $meta_tpl      Meta line template; empty = hide.
-     * @param string $prepend_tpl   Template injected before each item; empty = skip.
-     * @param string $append_tpl    Template injected after each item; empty = skip.
-     * @param int    $next_offset   Next page offset, or -1 when no more pages.
-     * @param int    $post_id       Current post ID (for load-more AJAX).
-     * @param array  $atts          Full shortcode atts (for load-more AJAX).
+     * @since 1.0.0
+     *
+     * @param array  $posts          Posts to render.
+     * @param string $extra_class    Extra CSS class on the wrapper.
+     * @param bool   $show_thumbnail Whether to show the featured image.
+     * @param bool   $show_excerpt   Whether to show the excerpt.
+     * @param string $meta_tpl       Meta line template; empty = hide.
+     * @param string $prepend_tpl    Template injected before each item; empty = skip.
+     * @param string $append_tpl     Template injected after each item; empty = skip.
+     * @param int    $next_offset    Next page offset, or -1 when no more pages.
+     * @param int    $post_id        Current post ID (for load-more AJAX).
+     * @param array  $atts           Full shortcode atts (for load-more AJAX).
      * @return string
      */
     public function render(
@@ -1530,34 +1606,36 @@ class TC_Shortcode_PeerPosts {
     ): string {
         $this->enqueue_styles();
 
-        $wrapper_class = 'tc-post-list tc-external-posts';
+        $wrapper_class = 'tconn-post-list tconn-external-posts';
         if ( '' !== $extra_class ) {
             $wrapper_class .= ' ' . $extra_class;
         }
 
         $columns     = max( 1, (int) ( $atts['columns'] ?? 1 ) );
         $image_size  = sanitize_key( $atts['image_size'] ?? 'medium' );
-        $items_style = tc_post_list_items_style( $columns, $image_size );
+        $items_style = tconn_post_list_items_style( $columns, $image_size );
         $format      = in_array( ( $atts['format'] ?? 'div' ), array( 'ul', 'ol', 'div' ), true ) ? $atts['format'] : 'div';
         $template    = sanitize_html_class( $atts['template'] ?? 'default' );
         $items_tag   = ( 'ul' === $format || 'ol' === $format ) ? $format : 'div';
 
         $html  = '<div class="' . esc_attr( $wrapper_class ) . '">';
-        $html .= '<' . $items_tag . ' class="tc-post-list-items"' . ( '' !== $items_style ? ' style="' . esc_attr( $items_style ) . '"' : '' ) . '>';
+        $html .= '<' . $items_tag . ' class="tconn-post-list-items"' . ( '' !== $items_style ? ' style="' . esc_attr( $items_style ) . '"' : '' ) . '>';
         $html .= $this->render_items( $posts, $show_thumbnail, $show_excerpt, $meta_tpl, $prepend_tpl, $append_tpl, $format, $template );
         $html .= '</' . $items_tag . '>';
 
         if ( $next_offset >= 0 && $post_id > 0 ) {
             $serializable = $atts;
             unset( $serializable['offset'] );
-            $html .= '<div class="tc-pagination">';
-            $html .= '<button type="button" class="tc-load-more"'
+            $signed = tconn_sign_atts( $serializable );
+            $html  .= '<div class="tconn-pagination">';
+            $html  .= '<button type="button" class="tconn-load-more"'
                 . ' data-post-id="' . (int) $post_id . '"'
                 . ' data-offset="' . (int) $next_offset . '"'
-                . ' data-atts="' . esc_attr( wp_json_encode( $serializable ) ) . '">';
-            $html .= esc_html__( 'Load more', 'termconnect' );
-            $html .= '</button>';
-            $html .= '</div>';
+                . ' data-atts="' . esc_attr( $signed['json'] ) . '"'
+                . ' data-atts-sig="' . esc_attr( $signed['sig'] ) . '">';
+            $html  .= esc_html__( 'Load more', 'termconnect' );
+            $html  .= '</button>';
+            $html  .= '</div>';
         }
 
         $html .= '</div>';
@@ -1565,4 +1643,4 @@ class TC_Shortcode_PeerPosts {
     }
 }
 
-TC_Shortcode_PeerPosts::instance();
+TConn_Shortcode_PeerPosts::instance();
