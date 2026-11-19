@@ -1,14 +1,12 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# Translation template for TermConnect.
+# This file is distributed under the same license as the TermConnect plugin (GPLv2 or later).
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: termconnect 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 17:52-0500\n"
+"POT-Creation-Date: 2026-11-29 20:44-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,47 +20,48 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:59 includes/admin/class-admin.php:60
+#: includes/admin/class-admin.php:61 includes/admin/class-admin.php:62
 msgid "Terms"
 msgstr ""
 
-#: includes/admin/class-admin.php:82 includes/admin/peer-sites-admin.php:938
-#: includes/admin/settings.php:80
+#: includes/admin/class-admin.php:84 includes/admin/peer-sites-admin.php:973
+#: includes/admin/settings.php:91
 msgid "Peer Sites"
 msgstr ""
 
-#: includes/admin/class-admin.php:83
+#: includes/admin/class-admin.php:85
 msgid "TermConnect Peer Sites"
 msgstr ""
 
-#: includes/admin/class-admin.php:91 includes/admin/class-admin.php:92
-#: includes/admin/settings.php:81 includes/admin/settings.php:523
-#: includes/admin/shared-vocabularies.php:90
+#: includes/admin/class-admin.php:93 includes/admin/class-admin.php:94
+#: includes/admin/settings.php:92 includes/admin/settings.php:555
+#: includes/admin/shared-vocabularies.php:98
 msgid "Shared Vocabularies"
 msgstr ""
 
-#: includes/admin/class-admin.php:100 includes/admin/class-admin.php:101
-#: includes/admin/delegated-identity-health.php:82
-#: includes/admin/delegated-identity-health.php:145
-#: includes/admin/delegated-identity-health.php:217
-#: includes/admin/delegated-identity-health.php:356
-#: includes/admin/delegated-identity-health.php:369
-#: includes/core/display.php:90 includes/core/peer-site-health.php:288
-#: includes/core/peer-site-health.php:318
+#: includes/admin/class-admin.php:102 includes/admin/class-admin.php:103
+#: includes/admin/delegated-identity-health.php:83
+#: includes/admin/delegated-identity-health.php:152
+#: includes/admin/delegated-identity-health.php:227
+#: includes/admin/delegated-identity-health.php:374
+#: includes/admin/delegated-identity-health.php:390
+#: includes/core/display.php:95 includes/core/peer-site-health.php:294
+#: includes/core/peer-site-health.php:331
+#: includes/integration/class-operation-identity.php:257
 msgid "TermConnect"
 msgstr ""
 
 #: includes/admin/delegated-identity-ajax.php:42
-#: includes/admin/delegated-identity-ajax.php:520
-#: includes/admin/delegated-identity-ajax.php:574
-#: includes/admin/delegated-identity-ajax.php:612
+#: includes/admin/delegated-identity-ajax.php:558
+#: includes/admin/delegated-identity-ajax.php:614
+#: includes/admin/delegated-identity-ajax.php:654
 msgid "Invalid parameters."
 msgstr ""
 
 #: includes/admin/delegated-identity-ajax.php:47
-#: includes/admin/delegated-identity-ajax.php:530
-#: includes/core/delegated-identity.php:103
-#: includes/core/delegated-identity.php:654
+#: includes/admin/delegated-identity-ajax.php:568
+#: includes/core/delegated-identity.php:107
+#: includes/core/delegated-identity.php:674
 msgid "Term not found."
 msgstr ""
 
@@ -70,363 +69,369 @@ msgstr ""
 msgid "Remote term has moved. Refresh and try the new slug."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:70
-#: includes/admin/delegated-identity-ajax.php:90
-#: includes/admin/delegated-identity-ajax.php:220
-#: includes/admin/delegated-identity-ajax.php:321
-#: includes/admin/delegated-identity-ajax.php:384
-#: includes/admin/delegated-identity-ajax.php:410
-#: includes/admin/delegated-identity-ajax.php:439
-#: includes/admin/delegated-identity-ajax.php:513
-#: includes/admin/delegated-identity-ajax.php:564
-#: includes/admin/delegated-identity-ajax.php:603
-#: includes/admin/delegated-identity-ajax.php:660
-#: includes/admin/delegated-identity-ajax.php:697
-#: includes/admin/export-import.php:38 includes/admin/export-import.php:184
-#: includes/admin/peer-sites-admin.php:62
-#: includes/admin/peer-sites-admin.php:120
-#: includes/admin/peer-sites-admin.php:151
-#: includes/admin/peer-sites-admin.php:181
-#: includes/admin/peer-sites-admin.php:229
-#: includes/admin/peer-sites-admin.php:270
-#: includes/admin/peer-sites-admin.php:322
-#: includes/admin/peer-sites-admin.php:393
-#: includes/admin/peer-sites-admin.php:429
-#: includes/admin/peer-sites-admin.php:539 includes/admin/settings.php:24
-#: includes/admin/settings.php:49
-#: includes/admin/shared-vocabularies-ajax.php:33
-#: includes/admin/shared-vocabularies-ajax.php:231
-#: includes/admin/shared-vocabularies-ajax.php:309
-#: includes/admin/shared-vocabularies-ajax.php:336
-#: includes/admin/shared-vocabularies-ajax.php:391
-#: includes/admin/shared-vocabularies-ajax.php:443
-#: includes/admin/shared-vocabularies-ajax.php:475
-#: includes/admin/shared-vocabularies-ajax.php:524
-#: includes/admin/shared-vocabularies-ajax.php:570
-#: includes/admin/shared-vocabularies-ajax.php:618
-#: includes/admin/shared-vocabularies.php:23
-#: includes/integration/class-hypertaxonomy-integration.php:387
+#: includes/admin/delegated-identity-ajax.php:72
+#: includes/admin/delegated-identity-ajax.php:94
+#: includes/admin/delegated-identity-ajax.php:242
+#: includes/admin/delegated-identity-ajax.php:351
+#: includes/admin/delegated-identity-ajax.php:416
+#: includes/admin/delegated-identity-ajax.php:444
+#: includes/admin/delegated-identity-ajax.php:475
+#: includes/admin/delegated-identity-ajax.php:551
+#: includes/admin/delegated-identity-ajax.php:604
+#: includes/admin/delegated-identity-ajax.php:645
+#: includes/admin/delegated-identity-ajax.php:702
+#: includes/admin/delegated-identity-ajax.php:739
+#: includes/admin/export-import.php:38 includes/admin/export-import.php:191
+#: includes/admin/peer-sites-admin.php:64
+#: includes/admin/peer-sites-admin.php:122
+#: includes/admin/peer-sites-admin.php:153
+#: includes/admin/peer-sites-admin.php:197
+#: includes/admin/peer-sites-admin.php:245
+#: includes/admin/peer-sites-admin.php:292
+#: includes/admin/peer-sites-admin.php:344
+#: includes/admin/peer-sites-admin.php:415
+#: includes/admin/peer-sites-admin.php:451
+#: includes/admin/peer-sites-admin.php:561 includes/admin/settings.php:24
+#: includes/admin/settings.php:53
+#: includes/admin/shared-vocabularies-ajax.php:35
+#: includes/admin/shared-vocabularies-ajax.php:236
+#: includes/admin/shared-vocabularies-ajax.php:314
+#: includes/admin/shared-vocabularies-ajax.php:339
+#: includes/admin/shared-vocabularies-ajax.php:396
+#: includes/admin/shared-vocabularies-ajax.php:453
+#: includes/admin/shared-vocabularies-ajax.php:487
+#: includes/admin/shared-vocabularies-ajax.php:537
+#: includes/admin/shared-vocabularies-ajax.php:584
+#: includes/admin/shared-vocabularies-ajax.php:636
+#: includes/admin/shared-vocabularies.php:25
+#: includes/integration/class-hypertaxonomy-integration.php:395
 msgid "Permission denied."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:158
-#: includes/admin/shared-vocabularies-ajax.php:155
-#: includes/admin/shared-vocabularies-ajax.php:240
-#: includes/admin/shared-vocabularies-ajax.php:351
-#: includes/admin/shared-vocabularies-ajax.php:401
-#: includes/admin/shared-vocabularies-ajax.php:624
+#: includes/admin/delegated-identity-ajax.php:168
+#: includes/admin/shared-vocabularies-ajax.php:158
+#: includes/admin/shared-vocabularies-ajax.php:245
+#: includes/admin/shared-vocabularies-ajax.php:354
+#: includes/admin/shared-vocabularies-ajax.php:406
+#: includes/admin/shared-vocabularies-ajax.php:642
 msgid "Another update is in progress. Please try again."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:209
+#: includes/admin/delegated-identity-ajax.php:229
 msgid "Identity delegated successfully."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:229
-#: includes/admin/delegated-identity-ajax.php:392
-#: includes/admin/delegated-identity-ajax.php:415
-#: includes/admin/delegated-identity-ajax.php:444
+#: includes/admin/delegated-identity-ajax.php:251
+#: includes/admin/delegated-identity-ajax.php:424
+#: includes/admin/delegated-identity-ajax.php:449
+#: includes/admin/delegated-identity-ajax.php:480
 msgid "Invalid term ID."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:244
+#: includes/admin/delegated-identity-ajax.php:266
 msgid ""
 "This delegation is managed by a Shared Vocabularies source and cannot be "
 "removed from the term edit screen. Edit or delete the Shared Vocabularies "
 "source instead."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:309
+#: includes/admin/delegated-identity-ajax.php:337
 msgid "Delegation ended."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:352
+#. translators: 1: refreshed count, 2: total count
+#: includes/admin/delegated-identity-ajax.php:382
 #, php-format
 msgid ""
 "Stopped at the time limit: %1$d of %2$d term(s) refreshed. Click Re-sync All "
 "again to continue."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:369
+#. translators: 1: refreshed count, 2: error count
+#: includes/admin/delegated-identity-ajax.php:399
 #, php-format
 msgid "%1$d term(s) refreshed, %2$d error(s)."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:396
-#: includes/admin/delegated-identity-ajax.php:449
-#: includes/admin/delegated-identity-ajax.php:525
+#: includes/admin/delegated-identity-ajax.php:428
+#: includes/admin/delegated-identity-ajax.php:485
+#: includes/admin/delegated-identity-ajax.php:563
 msgid "No delegation found for this term."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:399
+#: includes/admin/delegated-identity-ajax.php:431
 msgid "Settings updated."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:424
+#: includes/admin/delegated-identity-ajax.php:458
 msgid "Identity data refreshed."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:454
+#: includes/admin/delegated-identity-ajax.php:490
 msgid "No remote term ID stored — cannot probe by ID."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:459
+#: includes/admin/delegated-identity-ajax.php:495
 msgid "Local term not found."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:468
+#: includes/admin/delegated-identity-ajax.php:504
 msgid "Remote term not found by ID — it may have been deleted."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:552
+#: includes/admin/delegated-identity-ajax.php:590
 msgid "Term re-linked and renamed."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:580
+#: includes/admin/delegated-identity-ajax.php:620
 msgid "Unknown link type."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:585
+#: includes/admin/delegated-identity-ajax.php:625
 msgid "Failed to add link."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:591
+#: includes/admin/delegated-identity-ajax.php:631
 msgid "Link added."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:617
+#: includes/admin/delegated-identity-ajax.php:659
 msgid "Target term not found."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:626
-#: includes/admin/delegated-identity-ajax.php:679
+#: includes/admin/delegated-identity-ajax.php:668
+#: includes/admin/delegated-identity-ajax.php:721
 msgid "Remote term has moved again. Retry from Site Health."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:645
+#: includes/admin/delegated-identity-ajax.php:687
 msgid "Delegation transferred."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:668
-#: includes/core/delegated-identity.php:1073
+#: includes/admin/delegated-identity-ajax.php:710
+#: includes/core/delegated-identity.php:1203
 msgid "There is no pending redirect for this term."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:671
+#: includes/admin/delegated-identity-ajax.php:713
 msgid ""
 "This term is managed by a shared vocabulary; update the vocabulary source "
 "instead."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:686
+#: includes/admin/delegated-identity-ajax.php:728
 msgid "Delegation now follows the new remote term."
 msgstr ""
 
-#: includes/admin/delegated-identity-ajax.php:704
+#: includes/admin/delegated-identity-ajax.php:746
 msgid "Redirect declined; the current delegation is kept."
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:81
-#: includes/admin/delegated-identity-edit.php:85
+#: includes/admin/delegated-identity-edit.php:88
+#: includes/admin/delegated-identity-edit.php:92
 msgid "Delegated Identity"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:140
-#: includes/admin/shared-vocabularies.php:97
+#. translators: %s: Peer Sites admin URL
+#: includes/admin/delegated-identity-edit.php:149
+#: includes/admin/shared-vocabularies.php:107
 #, php-format
 msgid ""
 "No WordPress peer sites configured. Add a WordPress peer in <a "
 "href=\"%s\">Peer Sites</a> first."
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:156
-#: includes/admin/delegated-identity-edit.php:158
+#: includes/admin/delegated-identity-edit.php:165
+#: includes/admin/delegated-identity-edit.php:167
 msgid "Delegate identity"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:164
-#: includes/admin/shared-vocabularies.php:127
+#: includes/admin/delegated-identity-edit.php:173
+#: includes/admin/shared-vocabularies.php:139
 msgid "Peer site"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:167
-#: includes/admin/shared-vocabularies.php:130
-#: includes/integration/class-hypertaxonomy-integration.php:300
+#: includes/admin/delegated-identity-edit.php:176
+#: includes/admin/shared-vocabularies.php:142
+#: includes/integration/class-hypertaxonomy-integration.php:308
 msgid "Select peer site"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:187
+#: includes/admin/delegated-identity-edit.php:196
 msgid "Before you continue:"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:189
+#: includes/admin/delegated-identity-edit.php:198
 msgid "The slug will be locked to match the remote term and kept in sync."
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:190
+#: includes/admin/delegated-identity-edit.php:199
 msgid ""
 "The remote term's external links will be shown with this term's while "
 "delegation is active. Where both link to the same site, the remote link is "
 "used."
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:196
-#: includes/admin/delegated-identity-edit.php:575
+#: includes/admin/delegated-identity-edit.php:205
+#: includes/admin/delegated-identity-edit.php:601
 msgid "Sync name from remote (makes field read-only while delegated)"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:200
-#: includes/admin/delegated-identity-edit.php:581
+#: includes/admin/delegated-identity-edit.php:209
+#: includes/admin/delegated-identity-edit.php:607
 msgid "Sync description from remote (makes field read-only while delegated)"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:206
+#: includes/admin/delegated-identity-edit.php:215
 msgid "Track and sync descendant terms, including future ones added remotely"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:212
+#: includes/admin/delegated-identity-edit.php:221
 msgid "Delegate"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:215
-#: includes/admin/delegated-identity-edit.php:562
-#: includes/admin/delegated-identity-edit.php:589
+#: includes/admin/delegated-identity-edit.php:224
+#: includes/admin/delegated-identity-edit.php:588
+#: includes/admin/delegated-identity-edit.php:615
 #: includes/admin/peer-sites-admin.php:1404
-#: includes/admin/shared-vocabularies.php:257
+#: includes/admin/shared-vocabularies.php:269
 msgid "Cancel"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:224
-#: includes/admin/settings.php:385
+#: includes/admin/delegated-identity-edit.php:233
+#: includes/admin/settings.php:408
 msgid ""
 "Terms can delegate their title, description, external links and/or "
 "relationships to an externally defined term on a peer WordPress site, "
 "matched by slug."
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:226
-#: includes/admin/settings.php:387
+#: includes/admin/delegated-identity-edit.php:235
+#: includes/admin/settings.php:410
 msgid ""
 "Terms can delegate their title and/or description to an externally defined "
 "term on a peer WordPress site, matched by slug."
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:255
+#: includes/admin/delegated-identity-edit.php:266
 msgid "Active"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:258
+#: includes/admin/delegated-identity-edit.php:269
 msgid "Source unreachable (using cached data)"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:261
+#: includes/admin/delegated-identity-edit.php:272
 msgid "Remote term not found"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:264
+#: includes/admin/delegated-identity-edit.php:275
 msgid "Remote term redirected — review required"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:267
+#: includes/admin/delegated-identity-edit.php:278
 msgid "Remote term redirected — current delegation kept"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:301
-#: includes/admin/peer-sites-admin.php:1002 includes/admin/settings.php:161
-#: includes/admin/shared-vocabularies.php:45
-#: includes/admin/shared-vocabularies.php:313
-#: includes/admin/shared-vocabularies.php:327
-#: includes/admin/shared-vocabularies.php:450
+#: includes/admin/delegated-identity-edit.php:307
+#: includes/admin/peer-sites-admin.php:1039 includes/admin/settings.php:178
+#: includes/admin/shared-vocabularies.php:53
+#: includes/admin/shared-vocabularies.php:328
+#: includes/admin/shared-vocabularies.php:342
+#: includes/admin/shared-vocabularies.php:471
 msgid "Taxonomies"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:302
-#: includes/admin/shared-vocabularies.php:49
-#: includes/admin/shared-vocabularies.php:314
-#: includes/admin/shared-vocabularies.php:451
+#: includes/admin/delegated-identity-edit.php:311
+#: includes/admin/shared-vocabularies.php:57
+#: includes/admin/shared-vocabularies.php:329
+#: includes/admin/shared-vocabularies.php:472
 msgid "Remote Groups"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:303
-#: includes/admin/shared-vocabularies.php:53
-#: includes/admin/shared-vocabularies.php:315
-#: includes/admin/shared-vocabularies.php:452
+#: includes/admin/delegated-identity-edit.php:315
+#: includes/admin/shared-vocabularies.php:61
+#: includes/admin/shared-vocabularies.php:330
+#: includes/admin/shared-vocabularies.php:473
 msgid "Local Groups"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:304
-#: includes/admin/shared-vocabularies.php:57
-#: includes/admin/shared-vocabularies.php:316
-#: includes/admin/shared-vocabularies.php:328
-#: includes/admin/shared-vocabularies.php:453
+#: includes/admin/delegated-identity-edit.php:319
+#: includes/admin/shared-vocabularies.php:65
+#: includes/admin/shared-vocabularies.php:331
+#: includes/admin/shared-vocabularies.php:343
+#: includes/admin/shared-vocabularies.php:474
 msgid "Term Hierarchies"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:305
-#: includes/admin/shared-vocabularies.php:61
-#: includes/admin/shared-vocabularies.php:317
-#: includes/admin/shared-vocabularies.php:329
-#: includes/admin/shared-vocabularies.php:454
+#: includes/admin/delegated-identity-edit.php:323
+#: includes/admin/shared-vocabularies.php:69
+#: includes/admin/shared-vocabularies.php:332
+#: includes/admin/shared-vocabularies.php:344
+#: includes/admin/shared-vocabularies.php:475
 msgid "Individual Terms"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:309
+#: includes/admin/delegated-identity-edit.php:328
 msgid "taxonomy"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:310
-#: includes/admin/delegated-identity-edit.php:311
+#: includes/admin/delegated-identity-edit.php:329
+#: includes/admin/delegated-identity-edit.php:330
 msgid "group"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:312
+#: includes/admin/delegated-identity-edit.php:331
 msgid "hierarchy"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:313
+#: includes/admin/delegated-identity-edit.php:332
 msgid "individual terms"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:385
-#: includes/admin/delegated-identity-edit.php:559
+#: includes/admin/delegated-identity-edit.php:406
+#: includes/admin/delegated-identity-edit.php:585
 #: includes/admin/delegated-identity-health.php:34
 msgid "End delegation"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:401
+#. translators: %s: relative time string
+#: includes/admin/delegated-identity-edit.php:422
 #, php-format
 msgid "cached %s ago"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:411
+#: includes/admin/delegated-identity-edit.php:432
 msgid "Refresh now"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:421
-#: includes/admin/delegated-identity-edit.php:569
+#: includes/admin/delegated-identity-edit.php:442
+#: includes/admin/delegated-identity-edit.php:595
 msgid "Sync settings"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:436
+#. translators: 1: vocabulary name, 2: scope type (e.g. "taxonomy"), 3: peer site label, 4: page URL
+#: includes/admin/delegated-identity-edit.php:457
 #, php-format
 msgid ""
 "Shared vocabulary: %1$s (%2$s &middot; %3$s) &nbsp;&mdash;&nbsp; <a "
 "href=\"%4$s\">Manage</a>"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:448
+#. translators: 1: scope type (e.g. "full"), 2: specific label (e.g. "Tags"), 3: peer site label, 4: page URL
+#: includes/admin/delegated-identity-edit.php:469
 #, php-format
 msgid ""
 "Shared vocabulary (%1$s): %2$s &middot; %3$s &nbsp;&mdash;&nbsp; <a "
 "href=\"%4$s\">Manage</a>"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:474
-#: includes/admin/delegated-identity-health.php:331
+#: includes/admin/delegated-identity-edit.php:495
+#: includes/admin/delegated-identity-health.php:348
 msgid "Stale relationship rows"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:480
+#: includes/admin/delegated-identity-edit.php:501
 #, php-format
 msgid ""
 "%d relationship row exists locally but was not present on the peer site "
@@ -437,40 +442,41 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/delegated-identity-edit.php:505
+#. translators: %s: relative time string
+#: includes/admin/delegated-identity-edit.php:528
 #, php-format
 msgid "first detected %s ago"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:536
+#: includes/admin/delegated-identity-edit.php:562
 msgid "End delegation?"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:537
+#: includes/admin/delegated-identity-edit.php:563
 msgid ""
 "Delegation to the remote term will end. Remote-synced name and description "
 "will be replaced with local values."
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:541
+#: includes/admin/delegated-identity-edit.php:567
 msgid "Restore local name"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:547
+#: includes/admin/delegated-identity-edit.php:573
 msgid "Restore local description"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:553
+#: includes/admin/delegated-identity-edit.php:579
 msgid "Keep external links for existing peer sites"
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:555
+#: includes/admin/delegated-identity-edit.php:581
 msgid ""
 "Delegated links for locally-configured platforms become local links. Any "
 "existing local link for the same platform will be replaced."
 msgstr ""
 
-#: includes/admin/delegated-identity-edit.php:586
+#: includes/admin/delegated-identity-edit.php:612
 msgid "Save"
 msgstr ""
 
@@ -479,12 +485,13 @@ msgid "Checking…"
 msgstr ""
 
 #: includes/admin/delegated-identity-health.php:33
-#: includes/admin/settings.php:560 includes/admin/shared-vocabularies.php:1004
-#: includes/admin/shared-vocabularies.php:1111 includes/admin/term-edit.php:53
-#: includes/integration/class-hypertaxonomy-integration.php:337
+#: includes/admin/settings.php:592 includes/admin/shared-vocabularies.php:499
+#: includes/admin/term-edit.php:54
+#: includes/integration/class-hypertaxonomy-integration.php:345
 msgid "Request failed."
 msgstr ""
 
+#. translators: %s: new slug of the remote term
 #: includes/admin/delegated-identity-health.php:36
 #, php-format
 msgid "Re-link and rename local slug to \"%s\""
@@ -494,21 +501,25 @@ msgstr ""
 msgid "Add as external link on this term"
 msgstr ""
 
+#. translators: %s: term name
 #: includes/admin/delegated-identity-health.php:39
 #, php-format
 msgid "Add as external link on \"%s\""
 msgstr ""
 
+#. translators: %s: term name
 #: includes/admin/delegated-identity-health.php:41
 #, php-format
 msgid "Delegate \"%s\" instead"
 msgstr ""
 
+#. translators: %s: new slug of the remote term
 #: includes/admin/delegated-identity-health.php:43
 #, php-format
 msgid "Remote term renamed to \"%s\"."
 msgstr ""
 
+#. translators: %1$s: new name of the remote term, %2$s: name of the existing local term
 #: includes/admin/delegated-identity-health.php:45
 #, php-format
 msgid ""
@@ -535,61 +546,62 @@ msgstr ""
 msgid "No delegated identity terms configured"
 msgstr ""
 
-#: includes/admin/delegated-identity-health.php:137
+#: includes/admin/delegated-identity-health.php:143
 #, php-format
 msgid "%d delegated identity term is active"
 msgid_plural "%d delegated identity terms are active"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/delegated-identity-health.php:154
+#: includes/admin/delegated-identity-health.php:163
 msgid "Redirect review pending"
 msgstr ""
 
-#: includes/admin/delegated-identity-health.php:155
+#: includes/admin/delegated-identity-health.php:164
 msgid ""
 "The remote terms these delegations point to now redirect elsewhere on the "
 "peer site. Follow the redirect, keep the current delegation, or end it."
 msgstr ""
 
-#: includes/admin/delegated-identity-health.php:167
+#: includes/admin/delegated-identity-health.php:176
 msgid "Managed by a shared vocabulary — update the source"
 msgstr ""
 
-#: includes/admin/delegated-identity-health.php:178
+#: includes/admin/delegated-identity-health.php:187
 msgid "Unreachable sources"
 msgstr ""
 
-#: includes/admin/delegated-identity-health.php:179
+#: includes/admin/delegated-identity-health.php:188
 msgid "These delegated sources could not be reached on the last sync."
 msgstr ""
 
-#: includes/admin/delegated-identity-health.php:188
+#: includes/admin/delegated-identity-health.php:197
 msgid "Source term not found"
 msgstr ""
 
-#: includes/admin/delegated-identity-health.php:189
+#: includes/admin/delegated-identity-health.php:198
 msgid ""
 "These delegated sources returned a not-found response. The remote term may "
 "have been deleted or renamed."
 msgstr ""
 
-#: includes/admin/delegated-identity-health.php:196
+#: includes/admin/delegated-identity-health.php:205
 msgid "Check for rename"
 msgstr ""
 
-#: includes/admin/delegated-identity-health.php:209
+#: includes/admin/delegated-identity-health.php:218
 #, php-format
 msgid "%d delegated identity issue requires attention"
 msgid_plural "%d delegated identity issues require attention"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/delegated-identity-health.php:258
+#: includes/admin/delegated-identity-health.php:275
 msgid "Merge proposals pending"
 msgstr ""
 
-#: includes/admin/delegated-identity-health.php:261
+#. translators: 1: count, 2: URL
+#: includes/admin/delegated-identity-health.php:278
 #, php-format
 msgid ""
 "%1$d orphaned term appears to be the same concept as a currently mirrored "
@@ -600,11 +612,12 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/delegated-identity-health.php:271
+#: includes/admin/delegated-identity-health.php:288
 msgid "Terms in wrong position"
 msgstr ""
 
-#: includes/admin/delegated-identity-health.php:274
+#. translators: %1$d: number of mirrored terms, %2$s: Shared Vocabularies page URL
+#: includes/admin/delegated-identity-health.php:291
 #, php-format
 msgid ""
 "%1$d mirrored term is not in the expected position in the local hierarchy. "
@@ -615,21 +628,21 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/delegated-identity-health.php:283
+#: includes/admin/delegated-identity-health.php:300
 msgid "Orphaned mirrored terms"
 msgstr ""
 
-#: includes/admin/delegated-identity-health.php:284
+#: includes/admin/delegated-identity-health.php:301
 msgid ""
 "These terms were mirrored from a peer but the remote term no longer exists. "
 "Review and end delegation or delete the local term if it is no longer needed."
 msgstr ""
 
-#: includes/admin/delegated-identity-health.php:307
+#: includes/admin/delegated-identity-health.php:324
 msgid "Delegation from deleted sources"
 msgstr ""
 
-#: includes/admin/delegated-identity-health.php:311
+#: includes/admin/delegated-identity-health.php:328
 #, php-format
 msgid ""
 "%d term is delegated to a shared vocabulary source that no longer exists and "
@@ -640,13 +653,13 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/delegated-identity-health.php:318
+#: includes/admin/delegated-identity-health.php:335
 msgid ""
 "Re-add the source in Shared Vocabularies, or end delegation from each "
 "affected term."
 msgstr ""
 
-#: includes/admin/delegated-identity-health.php:335
+#: includes/admin/delegated-identity-health.php:352
 #, php-format
 msgid ""
 "%d delegated term has local relationship rows that are no longer present on "
@@ -657,35 +670,37 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/delegated-identity-health.php:342
+#: includes/admin/delegated-identity-health.php:359
 msgid ""
 "These rows are kept. You can review them on each term's edit screen, and the "
 "warning clears if the peer restores the relationship."
 msgstr ""
 
-#: includes/admin/delegated-identity-health.php:353
+#. translators: %d: number of shared vocabulary sources
+#: includes/admin/delegated-identity-health.php:370
 #, php-format
 msgid "%d shared vocabulary source is healthy"
 msgid_plural "%d shared vocabulary sources are healthy"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/delegated-identity-health.php:354
+#: includes/admin/delegated-identity-health.php:371
 msgid "No shared vocabulary sources configured"
 msgstr ""
 
-#: includes/admin/delegated-identity-health.php:365
+#. translators: %d: number of issues
+#: includes/admin/delegated-identity-health.php:385
 #, php-format
 msgid "%d shared vocabulary issue requires attention"
 msgid_plural "%d shared vocabulary issues require attention"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/delegated-identity-health.php:372
+#: includes/admin/delegated-identity-health.php:395
 msgid "Open Shared Vocabularies"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:100
+#: includes/admin/peer-sites-admin.php:102
 #, php-format
 msgid ""
 "%d term in a now-excluded taxonomy has a saved identifier for this link "
@@ -696,82 +711,83 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/peer-sites-admin.php:125
-#: includes/admin/peer-sites-admin.php:398
+#: includes/admin/peer-sites-admin.php:127
+#: includes/admin/peer-sites-admin.php:420
 msgid "Missing link type slug."
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:186
-#: includes/admin/shared-vocabulary-sync.php:109
+#: includes/admin/peer-sites-admin.php:202
+#: includes/admin/shared-vocabulary-sync.php:127
 msgid "Missing peer_site_slug."
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:191
-#: includes/admin/peer-sites-admin.php:403
+#: includes/admin/peer-sites-admin.php:207
+#: includes/admin/peer-sites-admin.php:425
 msgid "Not a feed link type."
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:456
+#: includes/admin/peer-sites-admin.php:478
 msgid "You do not have permission to manage link types."
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:462
+#: includes/admin/peer-sites-admin.php:484
 msgid "Security check failed."
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:547
+#: includes/admin/peer-sites-admin.php:569
 msgid "No slugs provided."
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:594
-#: includes/admin/peer-sites-admin.php:699
+#: includes/admin/peer-sites-admin.php:618
+#: includes/admin/peer-sites-admin.php:727
 msgid ""
 "Invalid URI prefix. Only http and https are allowed, and loopback or link-"
 "local addresses are not permitted."
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:609
+#: includes/admin/peer-sites-admin.php:633
 msgid ""
 "Cannot add this site as a WordPress peer. Linking to yourself produces "
 "redundant HTTP self-requests and duplicate post results."
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:721
+#: includes/admin/peer-sites-admin.php:749
 msgid ""
 "Cannot set this site as a WordPress peer. Linking to yourself produces "
 "redundant HTTP self-requests and duplicate post results."
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:940
+#: includes/admin/peer-sites-admin.php:976
 msgid ""
 "Manage external sites, feeds and services where your terms can have "
 "identifiers. Enable the namespaces relevant to your content; once enabled, "
 "you can add identifiers to individual terms from their edit screens."
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:942
+#: includes/admin/peer-sites-admin.php:978
 msgid ""
 "When a local term shares an identifier with a term on a peer WordPress site, "
 "TermConnect can delegate its identity to the peer — keeping the name, "
 "description, and external links in sync automatically."
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:946
+#. translators: %s: link to Shared Vocabularies page
+#: includes/admin/peer-sites-admin.php:982
 #, php-format
 msgid ""
 "A collection of terms whose identity is delegated to a peer site is called a "
 "%s."
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:947
+#: includes/admin/peer-sites-admin.php:983
 msgid "Shared Vocabulary"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:965
+#: includes/admin/peer-sites-admin.php:1002
 msgid "Enabled"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:967
+#: includes/admin/peer-sites-admin.php:1004
 msgid ""
 "Drag rows up or down to change their display order. Links to the identifiers "
 "from enabled namespaces will appear in this order in the \"See also\" "
@@ -779,155 +795,160 @@ msgid ""
 "the namespace has \"Show on archives\" checked."
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:999
+#: includes/admin/peer-sites-admin.php:1036
 #: includes/admin/peer-sites-admin.php:1234
 #: includes/admin/peer-sites-admin.php:1316
 msgid "Label"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1000
+#: includes/admin/peer-sites-admin.php:1037
 #: includes/admin/peer-sites-admin.php:1323
-#: includes/admin/peer-sites-admin.php:1422
+#: includes/admin/peer-sites-admin.php:1413
 msgid "URI Prefix"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1001
+#: includes/admin/peer-sites-admin.php:1038
 #: includes/admin/peer-sites-admin.php:1237
 #: includes/admin/peer-sites-admin.php:1357
 msgid "Platform"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1003
+#: includes/admin/peer-sites-admin.php:1040
 msgid "Archives"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1004
+#: includes/admin/peer-sites-admin.php:1041
 msgid "Status"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1005
+#: includes/admin/peer-sites-admin.php:1042
 #: includes/admin/peer-sites-admin.php:1238
-#: includes/admin/shared-vocabularies.php:378
+#: includes/admin/shared-vocabularies.php:396
 msgid "Actions"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1013
-#: includes/admin/shared-vocabularies.php:405
+#: includes/admin/peer-sites-admin.php:1051
+#: includes/admin/shared-vocabularies.php:424
 msgid "Drag to reorder"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1017
+#: includes/admin/peer-sites-admin.php:1055
 #: includes/admin/peer-sites-admin.php:1246
 msgid "Built-in"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1024
+#: includes/admin/peer-sites-admin.php:1062
 #: includes/admin/peer-sites-admin.php:1255
 msgid "WordPress"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1026
+#: includes/admin/peer-sites-admin.php:1064
 #: includes/admin/peer-sites-admin.php:1257
 msgid "Feed"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1066
+#: includes/admin/peer-sites-admin.php:1105
 msgid "Degraded"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1069
+#. translators: %d: number of consecutive failures
+#: includes/admin/peer-sites-admin.php:1108
 #, php-format
 msgid "%d failure"
 msgid_plural "%d failures"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/peer-sites-admin.php:1078
+#: includes/admin/peer-sites-admin.php:1117
 msgid "OK"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1086
-#: includes/admin/peer-sites-admin.php:1100
+#. translators: %d: number of terms
+#: includes/admin/peer-sites-admin.php:1128
+#: includes/admin/peer-sites-admin.php:1143
 #, php-format
 msgid "%d term mapped"
 msgid_plural "%d terms mapped"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/peer-sites-admin.php:1087
-#: includes/admin/peer-sites-admin.php:1182
+#. translators: %d: number of posts
+#. translators: %d: number of cached posts
+#: includes/admin/peer-sites-admin.php:1129
+#: includes/admin/peer-sites-admin.php:1212
 #, php-format
 msgid "%d post cached"
 msgid_plural "%d posts cached"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/peer-sites-admin.php:1089
+#. translators: %s: time span, such as "5 mins"
+#: includes/admin/peer-sites-admin.php:1131
 #, php-format
 msgid "Fetched %s ago"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1104
+#. translators: 1: post count 2: category count
+#: includes/admin/peer-sites-admin.php:1149
 #, php-format
 msgid "%1$d post, %2$d categories"
 msgid_plural "%1$d posts, %2$d categories"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/peer-sites-admin.php:1110
+#. translators: %s: time span, such as "5 mins"
+#: includes/admin/peer-sites-admin.php:1157
 #, php-format
 msgid "Last poll performed %s ago"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1113
+#. translators: %s: time span, such as "5 mins"
+#: includes/admin/peer-sites-admin.php:1160
 #, php-format
 msgid "Next poll in %s"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1115
+#: includes/admin/peer-sites-admin.php:1162
 msgid "Not scheduled"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1121
-#: includes/admin/peer-sites-admin.php:1204
-#: includes/admin/peer-sites-admin.php:1215
+#: includes/admin/peer-sites-admin.php:1168
+#: includes/admin/peer-sites-admin.php:1216
 msgid "Poll Now"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1131
+#: includes/admin/peer-sites-admin.php:1178
 msgid "Restrict"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1131
+#: includes/admin/peer-sites-admin.php:1178
 #: includes/admin/peer-sites-admin.php:1275
-#: includes/admin/shared-vocabularies.php:421
+#: includes/admin/shared-vocabularies.php:440
 msgid "Edit"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1138
-#: includes/admin/peer-sites-admin.php:1146
+#: includes/admin/peer-sites-admin.php:1185
+#: includes/admin/peer-sites-admin.php:1193
 msgid "Clear Cache"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1156
+#: includes/admin/peer-sites-admin.php:1203
 msgid "Disable"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1184
-#: includes/admin/peer-sites-admin.php:1209
+#: includes/admin/peer-sites-admin.php:1213
 msgid "posts"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1184
-#: includes/admin/peer-sites-admin.php:1209
+#: includes/admin/peer-sites-admin.php:1214
 msgid "categories"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1195
+#: includes/admin/peer-sites-admin.php:1215
 msgid "Polling…"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1211
+#: includes/admin/peer-sites-admin.php:1217
 msgid "Last poll performed just now"
 msgstr ""
 
@@ -950,12 +971,12 @@ msgstr ""
 
 #: includes/admin/peer-sites-admin.php:1236
 #: includes/admin/peer-sites-admin.php:1331
-#: includes/admin/shared-vocabularies.php:120
+#: includes/admin/shared-vocabularies.php:132
 msgid "Description"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1269 includes/admin/settings.php:189
-#: includes/admin/settings.php:616
+#: includes/admin/peer-sites-admin.php:1269 includes/admin/settings.php:206
+#: includes/admin/settings.php:648
 msgid "Enable"
 msgstr ""
 
@@ -969,8 +990,7 @@ msgstr ""
 
 #: includes/admin/peer-sites-admin.php:1303
 #: includes/admin/peer-sites-admin.php:1403
-#: includes/admin/peer-sites-admin.php:1510
-#: includes/admin/peer-sites-admin.php:1511
+#: includes/admin/peer-sites-admin.php:1418
 msgid "Add Peer Site"
 msgstr ""
 
@@ -979,7 +999,7 @@ msgid "Display name. Slug is auto-derived and cannot be changed later."
 msgstr ""
 
 #: includes/admin/peer-sites-admin.php:1327
-#: includes/admin/peer-sites-admin.php:1434
+#: includes/admin/peer-sites-admin.php:1417
 msgid "URL prefix prepended to the identifier to form the full URI."
 msgstr ""
 
@@ -1056,193 +1076,204 @@ msgid ""
 "Maximum posts to accumulate across polls. Oldest are pruned when exceeded."
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1419
+#: includes/admin/peer-sites-admin.php:1410
 msgid "Peer site URL"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1420
+#: includes/admin/peer-sites-admin.php:1411
 msgid "Feed URL"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1421
+#: includes/admin/peer-sites-admin.php:1412
 msgid "Wiki URL"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1431
+#: includes/admin/peer-sites-admin.php:1414
 msgid ""
 "The peer site root URL. No path needed — the taxonomy archive path is "
 "derived automatically from the Remote taxonomy REST base."
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1432
+#: includes/admin/peer-sites-admin.php:1415
 msgid "The full RSS or Atom feed URL."
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1433
+#: includes/admin/peer-sites-admin.php:1416
 msgid ""
 "The wiki article URL prefix (e.g. https://wiki.example.com/wiki/). "
 "Autocomplete is provided automatically via the OpenSearch API."
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1542
+#: includes/admin/peer-sites-admin.php:1419
 msgid "Restrict to Taxonomies"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1543
+#: includes/admin/peer-sites-admin.php:1420
 msgid "Edit Peer Site Settings"
 msgstr ""
 
-#: includes/admin/peer-sites-admin.php:1544
+#: includes/admin/peer-sites-admin.php:1421
 msgid "Save Changes"
 msgstr ""
 
-#: includes/admin/settings.php:56
+#: includes/admin/settings.php:60
 msgid "Settings saved."
 msgstr ""
 
-#: includes/admin/settings.php:64
+#. translators: %d: number of records
+#: includes/admin/settings.php:68
 #, php-format
 msgid "Import complete — %d records restored."
 msgstr ""
 
-#: includes/admin/settings.php:68
-msgid "Import failed — no file was uploaded."
-msgstr ""
-
-#: includes/admin/settings.php:69
-msgid "Import failed — the file could not be parsed."
+#. translators: %d: number of records
+#: includes/admin/settings.php:75
+#, php-format
+msgid ""
+"Import partly complete — %d records restored, but the Shared Vocabularies "
+"were not imported because another update was in progress. Import the file "
+"again to add them."
 msgstr ""
 
 #: includes/admin/settings.php:79
+msgid "Import failed — no file was uploaded."
+msgstr ""
+
+#: includes/admin/settings.php:80
+msgid "Import failed — the file could not be parsed."
+msgstr ""
+
+#: includes/admin/settings.php:90
 msgid "General"
 msgstr ""
 
-#: includes/admin/settings.php:82
+#: includes/admin/settings.php:93
 msgid "Cache"
 msgstr ""
 
-#: includes/admin/settings.php:83
+#: includes/admin/settings.php:94
 msgid "Export / Import"
 msgstr ""
 
-#: includes/admin/settings.php:84
+#: includes/admin/settings.php:95
 msgid "Advanced"
 msgstr ""
 
-#: includes/admin/settings.php:129
+#: includes/admin/settings.php:143
 msgid "Save Settings"
 msgstr ""
 
-#: includes/admin/settings.php:153 includes/core/display.php:201
+#: includes/admin/settings.php:170 includes/core/display.php:206
 msgid "See also:"
 msgstr ""
 
-#: includes/admin/settings.php:155 includes/core/suggested-links.php:398
+#: includes/admin/settings.php:172 includes/core/suggested-links.php:430
 msgid "Suggest a related concept"
 msgstr ""
 
-#: includes/admin/settings.php:158
+#: includes/admin/settings.php:175
 msgid "Enabled Taxonomies"
 msgstr ""
 
-#: includes/admin/settings.php:164
+#: includes/admin/settings.php:181
 msgid ""
 "Enabling a taxonomy shows the Delegated Identity and External Links panels "
 "on its term edit screens, and turns on peer site term matching."
 msgstr ""
 
-#: includes/admin/settings.php:177
+#: includes/admin/settings.php:194
 msgid "enabled by a companion plugin"
 msgstr ""
 
-#: includes/admin/settings.php:186
+#: includes/admin/settings.php:203
 msgid "See Also"
 msgstr ""
 
-#: includes/admin/settings.php:194
+#: includes/admin/settings.php:211
 msgid "Show \"See also\" section on term archive pages"
 msgstr ""
 
-#: includes/admin/settings.php:197
+#: includes/admin/settings.php:214
 msgid ""
 "Appends external links to term archive descriptions for enabled taxonomies."
 msgstr ""
 
-#: includes/admin/settings.php:202 blocks/peer-posts/src/index.js:280
+#: includes/admin/settings.php:219 blocks/peer-posts/src/index.js:280
 msgid "Format"
 msgstr ""
 
-#: includes/admin/settings.php:207
+#: includes/admin/settings.php:224
 msgid "Inline — \"See also: Wikidata · GeoNames\""
 msgstr ""
 
-#: includes/admin/settings.php:212
+#: includes/admin/settings.php:229
 msgid "List — unordered list of links"
 msgstr ""
 
-#: includes/admin/settings.php:215
+#: includes/admin/settings.php:232
 msgid "Inline label"
 msgstr ""
 
-#: includes/admin/settings.php:218
+#: includes/admin/settings.php:235
 msgid "Text prepended to links in inline format."
 msgstr ""
 
-#: includes/admin/settings.php:238
+#: includes/admin/settings.php:255
 msgid "Identifier Suggestions"
 msgstr ""
 
-#: includes/admin/settings.php:241
+#: includes/admin/settings.php:258
 msgid "Allow suggestions"
 msgstr ""
 
-#: includes/admin/settings.php:246
+#: includes/admin/settings.php:263
 msgid ""
 "Show a suggestion form on term archive pages (below \"See also\"). Skipped "
 "on terms with delegated identity."
 msgstr ""
 
-#: includes/admin/settings.php:249
+#: includes/admin/settings.php:266
 msgid "Form label"
 msgstr ""
 
-#: includes/admin/settings.php:267
+#: includes/admin/settings.php:284
 msgid "Notify admin"
 msgstr ""
 
-#: includes/admin/settings.php:272
+#: includes/admin/settings.php:289
 msgid "Send admin email when a suggestion is submitted."
 msgstr ""
 
-#: includes/admin/settings.php:287
+#. translators: %s: link to Peer Sites
+#: includes/admin/settings.php:305
 #, php-format
 msgid "Configure peer WordPress sites and RSS/Atom feeds in %s."
 msgstr ""
 
-#: includes/admin/settings.php:288
-msgid "Terms → Peer Sites"
+#: includes/admin/settings.php:306
+msgid "Terms → TermConnect Peer Sites"
 msgstr ""
 
-#: includes/admin/settings.php:293
+#: includes/admin/settings.php:312
 msgid "Max FOAF Depth"
 msgstr ""
 
-#: includes/admin/settings.php:303
+#: includes/admin/settings.php:322
 msgid ""
 "Number of hops beyond directly configured peer sites. 0 = configured sites "
 "only. Individual shortcodes can request fewer hops but never more than this "
 "cap."
 msgstr ""
 
-#: includes/admin/settings.php:308
+#: includes/admin/settings.php:327
 msgid "Blocked Sites"
 msgstr ""
 
-#: includes/admin/settings.php:313
+#: includes/admin/settings.php:332
 msgid "One domain per line. Blocks the site and all its subdomains."
 msgstr ""
 
-#: includes/admin/settings.php:348
+#: includes/admin/settings.php:368
 #, php-format
 msgid ""
 "%1$d delegated identity source has a pending redirect that needs review."
@@ -1251,11 +1282,11 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/settings.php:355
+#: includes/admin/settings.php:376
 msgid "Review in Site Health →"
 msgstr ""
 
-#: includes/admin/settings.php:367
+#: includes/admin/settings.php:389
 #, php-format
 msgid ""
 "%1$d shared vocabulary issue needs attention. <a href=\"%2$s\">Open Shared "
@@ -1266,189 +1297,193 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/settings.php:395
+#. translators: %s: link to Shared Vocabularies
+#: includes/admin/settings.php:419
 #, php-format
 msgid ""
 "Mirror individual terms, groups, hierarchy branches or full taxonomies from "
 "peer sites in %s."
 msgstr ""
 
-#: includes/admin/settings.php:397
+#. translators: %s: link to Shared Vocabularies
+#: includes/admin/settings.php:421
 #, php-format
 msgid ""
 "Mirror individual terms, hierarchy branches or full taxonomies from peer "
 "sites in %s."
 msgstr ""
 
-#: includes/admin/settings.php:398
+#: includes/admin/settings.php:422
 msgid "Terms → Shared Vocabularies"
 msgstr ""
 
-#: includes/admin/settings.php:403
+#: includes/admin/settings.php:428
 msgid "Redirect review queue"
 msgstr ""
 
-#: includes/admin/settings.php:408
+#. translators: %s: link to Site Health
+#: includes/admin/settings.php:434
 #, php-format
 msgid ""
 "When a remote identity source becomes a redirect, it is added to a review "
 "queue. %s"
 msgstr ""
 
-#: includes/admin/settings.php:409
+#: includes/admin/settings.php:435
 msgid "Review in Site Health"
 msgstr ""
 
-#: includes/admin/settings.php:415
+#: includes/admin/settings.php:442
 msgid "Auto-accept redirects"
 msgstr ""
 
-#: includes/admin/settings.php:420
+#: includes/admin/settings.php:447
 msgid ""
 "Automatically update delegated identity when the remote term becomes a "
 "redirect (skips the review queue)."
 msgstr ""
 
-#: includes/admin/settings.php:423
+#: includes/admin/settings.php:450
 msgid ""
 "Only resolves one hop. If the redirect target is itself a redirect, enable "
 "Auto-follow chain redirects below."
 msgstr ""
 
-#: includes/admin/settings.php:428
+#: includes/admin/settings.php:455
 msgid "Auto-follow chain redirects"
 msgstr ""
 
-#: includes/admin/settings.php:433
+#: includes/admin/settings.php:465
 msgid ""
 "When your direct identity source has itself been redirected (chain "
 "scenario), automatically update your delegation to point to the new ultimate "
 "target."
 msgstr ""
 
-#: includes/admin/settings.php:436
+#: includes/admin/settings.php:468
 msgid ""
 "When the redirect target is itself a redirect on the same peer site, follow "
 "the chain up to the max depth. If any hop crosses to a different taxonomy or "
 "is unreachable, the chain stops and the redirect is queued for review."
 msgstr ""
 
-#: includes/admin/settings.php:452
+#: includes/admin/settings.php:484
 msgid "Max chain depth"
 msgstr ""
 
-#: includes/admin/settings.php:462
+#: includes/admin/settings.php:494
 msgid ""
 "Maximum number of delegation hops to follow before stopping. Prevents "
 "infinite loops."
 msgstr ""
 
-#: includes/admin/settings.php:480
+#. translators: %s: link to Peer Sites page
+#: includes/admin/settings.php:512
 #, php-format
 msgid ""
 "Individual peer site and feed post caches are cleared per-entry from <a "
-"href=\"%s\">Terms &rarr; Peer Sites</a>."
+"href=\"%s\">Terms &rarr; TermConnect Peer Sites</a>."
 msgstr ""
 
-#: includes/admin/settings.php:489
+#: includes/admin/settings.php:521
 msgid "Peer Site Status"
 msgstr ""
 
-#: includes/admin/settings.php:493 includes/admin/settings.php:516
-#: includes/admin/settings.php:527
+#: includes/admin/settings.php:525 includes/admin/settings.php:548
+#: includes/admin/settings.php:559
 msgid "seconds"
 msgstr ""
 
-#: includes/admin/settings.php:497
+#: includes/admin/settings.php:529
 msgid "Clear All Peer Cache"
 msgstr ""
 
-#: includes/admin/settings.php:503
+#: includes/admin/settings.php:535
 msgid "Clear FOAF Cache"
 msgstr ""
 
-#: includes/admin/settings.php:507
+#: includes/admin/settings.php:539
 msgid ""
 "Whether each peer site has HyperTaxonomy active. Used for scored post "
 "fetching, FOAF discovery, proximity term matching, and relationship "
 "delegation."
 msgstr ""
 
-#: includes/admin/settings.php:512
+#: includes/admin/settings.php:544
 msgid "External Post Lists"
 msgstr ""
 
-#: includes/admin/settings.php:518
+#: includes/admin/settings.php:550
 msgid ""
-"Post lists fetched from peer sites for [tc_peer_posts] and HyperTaxonomy "
+"Post lists fetched from peer sites for [tconn_peer_posts] and HyperTaxonomy "
 "related posts."
 msgstr ""
 
-#: includes/admin/settings.php:531
+#: includes/admin/settings.php:563
 msgid "Re-sync All"
 msgstr ""
 
-#: includes/admin/settings.php:535
+#: includes/admin/settings.php:567
 msgid ""
 "How often delegated term data is refreshed from source sites. Terms are "
 "checked twice daily, so values under 12 hours have no further effect. Re-"
 "sync All ignores this setting and fetches immediately."
 msgstr ""
 
-#: includes/admin/settings.php:557 includes/admin/shared-vocabularies.php:1084
+#: includes/admin/settings.php:589 includes/admin/shared-vocabularies.php:500
 msgid "Syncing…"
 msgstr ""
 
-#: includes/admin/settings.php:559
+#: includes/admin/settings.php:591
 msgid "Done."
 msgstr ""
 
-#: includes/admin/settings.php:559 includes/admin/shared-vocabularies.php:1001
-#: includes/integration/class-hypertaxonomy-integration.php:334
+#: includes/admin/settings.php:591 includes/admin/shared-vocabularies.php:498
+#: includes/integration/class-hypertaxonomy-integration.php:342
 msgid "Error."
 msgstr ""
 
-#: includes/admin/settings.php:571
+#: includes/admin/settings.php:603
 msgid "Export"
 msgstr ""
 
-#: includes/admin/settings.php:574
+#: includes/admin/settings.php:606
 msgid "Export data"
 msgstr ""
 
-#: includes/admin/settings.php:577
+#: includes/admin/settings.php:609
 msgid "Export Link Data (JSON)"
 msgstr ""
 
-#: includes/admin/settings.php:580
+#: includes/admin/settings.php:612
 msgid ""
 "Includes link type definitions, per-term external identifier values, "
 "delegated identity sources, and Shared Vocabularies source configurations."
 msgstr ""
 
-#: includes/admin/settings.php:586
+#: includes/admin/settings.php:618
 msgctxt "settings section heading"
 msgid "Import"
 msgstr ""
 
-#: includes/admin/settings.php:592
+#: includes/admin/settings.php:624
 msgid "Import file"
 msgstr ""
 
-#: includes/admin/settings.php:596
+#: includes/admin/settings.php:628
 msgctxt "submit button verb"
 msgid "Import"
 msgstr ""
 
-#: includes/admin/settings.php:608
+#: includes/admin/settings.php:640
 msgid "REST API"
 msgstr ""
 
-#: includes/admin/settings.php:611
+#: includes/admin/settings.php:643
 msgid "Share external links"
 msgstr ""
 
-#: includes/admin/settings.php:619
+#: includes/admin/settings.php:651
 msgid ""
 "When enabled, each term's external identifiers and peer site links are "
 "included in REST responses for requests carrying an X-TermConnect header. "
@@ -1457,78 +1492,79 @@ msgid ""
 "traversal. Disable to stop exposing this data to all peer TermConnect sites."
 msgstr ""
 
-#: includes/admin/settings.php:625
+#: includes/admin/settings.php:657
 msgid "Uninstall"
 msgstr ""
 
-#: includes/admin/settings.php:628
+#: includes/admin/settings.php:660
 msgid "Delete all data"
 msgstr ""
 
-#: includes/admin/settings.php:633
+#: includes/admin/settings.php:665
 msgid ""
 "Delete all TermConnect data (link types, enabled taxonomies, shared "
-"vocabulary sources, per-term identifiers, delegated identity) when the "
-"plugin is deleted. Other settings are always removed."
+"vocabulary sources, per-term identifiers, delegated identity, link "
+"suggestions from visitors) when the plugin is deleted. Other settings are "
+"always removed."
 msgstr ""
 
-#: includes/admin/settings.php:636
+#: includes/admin/settings.php:668
 msgid ""
 "Deactivating the plugin never deletes data. Deletion only occurs when you "
 "use WordPress \"Delete\" on the Plugins screen."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:63
+#: includes/admin/shared-vocabularies-ajax.php:64
 msgid "Invalid data."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:68
+#: includes/admin/shared-vocabularies-ajax.php:69
 msgid "Peer site is required."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:72
+#: includes/admin/shared-vocabularies-ajax.php:73
 msgid "Taxonomy is required."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:75
-#: includes/admin/shared-vocabularies.php:931
+#: includes/admin/shared-vocabularies-ajax.php:76
+#: includes/admin/shared-vocabularies.php:491
 msgid "Select a HyperTaxonomy group."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:78
-#: includes/admin/shared-vocabularies.php:934
+#: includes/admin/shared-vocabularies-ajax.php:79
+#: includes/admin/shared-vocabularies.php:492
 msgid "Select a remote group."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:92
-#: includes/admin/shared-vocabularies.php:928
+#: includes/admin/shared-vocabularies-ajax.php:93
+#: includes/admin/shared-vocabularies.php:490
 msgid "Add at least one term."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:133
+#: includes/admin/shared-vocabularies-ajax.php:136
 msgid ""
 "Switching to full taxonomy will consolidate all individually configured "
 "terms. Existing delegations will be kept."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:135
+#: includes/admin/shared-vocabularies-ajax.php:138
 msgid ""
 "Switching to individual terms will stop tracking terms that are not "
 "explicitly listed. Existing delegations will be kept until manually removed."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:137
+#: includes/admin/shared-vocabularies-ajax.php:140
 msgid ""
 "Switching to individual terms (no descendants) will stop syncing descendants "
 "of configured roots. Existing descendant delegations will be kept until "
 "manually removed."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:180
+#: includes/admin/shared-vocabularies-ajax.php:183
 msgid "A source for this peer site and group (or taxonomy) already exists."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:273
+#: includes/admin/shared-vocabularies-ajax.php:276
 #, php-format
 msgid ""
 "Source removed, but the original name/description could not be restored for "
@@ -1541,256 +1577,256 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/shared-vocabularies-ajax.php:320
+#: includes/admin/shared-vocabularies-ajax.php:321
 msgid "Source not found."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:395
-#: includes/admin/shared-vocabulary-sync.php:1257
+#: includes/admin/shared-vocabularies-ajax.php:400
+#: includes/admin/shared-vocabulary-sync.php:1357
 msgid "HyperTaxonomy is required to merge terms."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:410
-#: includes/admin/shared-vocabularies-ajax.php:631
+#: includes/admin/shared-vocabularies-ajax.php:415
+#: includes/admin/shared-vocabularies-ajax.php:649
 msgid "Proposal not found."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:483
-#: includes/admin/shared-vocabularies-ajax.php:532
-#: includes/integration/class-hypertaxonomy-integration.php:395
+#: includes/admin/shared-vocabularies-ajax.php:494
+#: includes/admin/shared-vocabularies-ajax.php:544
+#: includes/integration/class-hypertaxonomy-integration.php:402
 msgid "Invalid peer site."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:491
+#: includes/admin/shared-vocabularies-ajax.php:502
 msgid "Could not fetch taxonomies from peer."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:496
-#: includes/admin/shared-vocabularies-ajax.php:549
+#: includes/admin/shared-vocabularies-ajax.php:507
+#: includes/admin/shared-vocabularies-ajax.php:561
 msgid "Invalid response from peer."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:544
+#: includes/admin/shared-vocabularies-ajax.php:556
 msgid "Could not fetch groups from peer."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:583
+#: includes/admin/shared-vocabularies-ajax.php:597
 msgid "Link type not found."
 msgstr ""
 
-#: includes/admin/shared-vocabularies-ajax.php:588
+#: includes/admin/shared-vocabularies-ajax.php:602
 msgid "Cannot resolve peer URL."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:46
+#: includes/admin/shared-vocabularies.php:54
 msgid ""
 "Mirror an entire taxonomy from a peer site. All terms are created or linked "
 "locally, matched by slug."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:50
+#: includes/admin/shared-vocabularies.php:58
 msgid ""
 "Mirror a remote HyperTaxonomy group from a peer site. Members are fetched "
 "and created locally, then assigned to a matching local group."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:54
+#: includes/admin/shared-vocabularies.php:62
 msgid ""
 "Delegate all members of a local HyperTaxonomy group to a peer site, matched "
 "by slug."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:58
+#: includes/admin/shared-vocabularies.php:66
 msgid ""
 "Mirror specific hierarchy branches — select one or more root terms; their "
 "full subtrees are synced."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:62
+#: includes/admin/shared-vocabularies.php:70
 msgid ""
 "Mirror specific individual terms from a peer site, matched by slug. "
 "Descendants are not included."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:108
-#: includes/admin/shared-vocabularies.php:566
+#: includes/admin/shared-vocabularies.php:120
+#: includes/admin/shared-vocabularies.php:481
 msgid "Add Vocabulary Source"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:113
+#: includes/admin/shared-vocabularies.php:125
 msgid "Name"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:116
+#: includes/admin/shared-vocabularies.php:128
 msgid "Optional — helps you distinguish this source"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:123
+#: includes/admin/shared-vocabularies.php:135
 msgid "Optional"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:138
+#: includes/admin/shared-vocabularies.php:150
 msgid "Remote taxonomy"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:141
-#: includes/admin/shared-vocabularies.php:165
-#: includes/admin/shared-vocabularies.php:583
+#: includes/admin/shared-vocabularies.php:153
+#: includes/admin/shared-vocabularies.php:177
+#: includes/admin/shared-vocabularies.php:482
 msgid "Select peer site first"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:143
-#: includes/admin/shared-vocabularies.php:167 includes/admin/term-edit.php:648
-#: includes/shortcodes/class-peer-browse.php:720
+#: includes/admin/shared-vocabularies.php:155
+#: includes/admin/shared-vocabularies.php:179 includes/admin/term-edit.php:486
+#: includes/shortcodes/class-peer-browse.php:763
 msgid "Loading…"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:147
-#: includes/admin/shared-vocabularies.php:545
+#: includes/admin/shared-vocabularies.php:159
+#: includes/admin/shared-vocabularies.php:480
 msgid "Root terms"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:152
+#: includes/admin/shared-vocabularies.php:164
 msgid "Search terms on peer…"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:158
+#: includes/admin/shared-vocabularies.php:170
 msgid ""
 "One or more terms are already covered by a higher-priority source and will "
 "be skipped during sync."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:162
+#: includes/admin/shared-vocabularies.php:174
 msgid "Remote group"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:168
+#: includes/admin/shared-vocabularies.php:180
 msgid ""
 "Members of the remote group will be fetched and mirrored locally, then "
 "assigned to a local group with the same slug (created if missing)."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:172
+#: includes/admin/shared-vocabularies.php:184
 msgid "Local group"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:175
+#: includes/admin/shared-vocabularies.php:187
 msgid "Loading groups…"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:177
+#: includes/admin/shared-vocabularies.php:189
 msgid "All group members will be delegated to the remote peer by slug."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:180
+#: includes/admin/shared-vocabularies.php:192
 msgid "Sync descendants of hierarchical group members"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:185
+#: includes/admin/shared-vocabularies.php:197
 msgid "Relationship delegation"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:189
+#: includes/admin/shared-vocabularies.php:201
 msgid "Sync relationship types and relationships from this peer"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:191
+#: includes/admin/shared-vocabularies.php:203
 msgid ""
 "Fetches custom relationship type definitions and term relationships with "
 "each sync, and writes each relationship. This adds time on large taxonomies, "
 "so it is disabled by default."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:195
+#: includes/admin/shared-vocabularies.php:207
 msgid "Include cross-taxonomy relationships"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:197
+#: includes/admin/shared-vocabularies.php:209
 msgid ""
 "Write relationship rows whose target term is in a different taxonomy. Only "
 "attempted when the target is also fully delegated to this peer. Requires at "
 "least one prior full sync of each involved taxonomy."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:202
+#: includes/admin/shared-vocabularies.php:214
 msgid "Missing terms"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:204
-#: includes/admin/shared-vocabularies.php:213
+#: includes/admin/shared-vocabularies.php:216
+#: includes/admin/shared-vocabularies.php:225
 msgid "Flag for review (default)"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:205
+#: includes/admin/shared-vocabularies.php:217
 msgid "Delete if no local posts or relationships"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:206
+#: includes/admin/shared-vocabularies.php:218
 msgid "Delete unconditionally"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:207
+#: includes/admin/shared-vocabularies.php:219
 msgid ""
 "What to do when a delegated term is confirmed missing on this peer site "
 "(deleted, hidden, or moved to another taxonomy). Flagged terms appear in the "
 "Site Health issue count with status \"not found\"."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:211
+#: includes/admin/shared-vocabularies.php:223
 msgid "Parent mismatch"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:214
+#: includes/admin/shared-vocabularies.php:226
 msgid "Link only — keep local parent"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:215
+#: includes/admin/shared-vocabularies.php:227
 msgid "Re-parent to match remote hierarchy"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:216
+#: includes/admin/shared-vocabularies.php:228
 msgid ""
 "What to do when a synced term has a different parent locally than on the "
 "peer site. Applies to hierarchical taxonomies only."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:220
+#: includes/admin/shared-vocabularies.php:232
 msgid "Sync interval"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:223
+#: includes/admin/shared-vocabularies.php:235
 msgid "Twice daily"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:224
+#: includes/admin/shared-vocabularies.php:236
 msgid "Daily"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:225
+#: includes/admin/shared-vocabularies.php:237
 msgid "Weekly"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:230
+#: includes/admin/shared-vocabularies.php:242
 msgid "Sync fields"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:234
+#: includes/admin/shared-vocabularies.php:246
 msgid "Sync name from peer site"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:238
+#: includes/admin/shared-vocabularies.php:250
 msgid "Sync description from peer site"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:242
+#: includes/admin/shared-vocabularies.php:254
 msgid "Sync external links from peer site"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:248
+#: includes/admin/shared-vocabularies.php:260
 msgid "Review before continuing:"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:249
+#: includes/admin/shared-vocabularies.php:261
 msgid ""
 "The selected terms will be linked to the remote peer. Depending on the Sync "
 "fields settings above, their local name and/or description will be replaced "
@@ -1799,19 +1835,19 @@ msgid ""
 "kept as local links when that happens."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:252
+#: includes/admin/shared-vocabularies.php:264
 msgid "I understand and want to proceed."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:256
+#: includes/admin/shared-vocabularies.php:268
 msgid "Save source"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:265
+#: includes/admin/shared-vocabularies.php:277
 msgid "Merge Proposals"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:266
+#: includes/admin/shared-vocabularies.php:278
 msgid ""
 "These orphaned terms appear to be the same concept as a currently mirrored "
 "term, matched by a shared external identifier. Merging reassigns posts to "
@@ -1819,36 +1855,36 @@ msgid ""
 "HyperTaxonomy."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:270
+#: includes/admin/shared-vocabularies.php:282
 msgid "Orphaned term"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:271
+#: includes/admin/shared-vocabularies.php:283
 msgid "Replace with"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:272
+#: includes/admin/shared-vocabularies.php:284
 msgid "Matched by"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:273
+#: includes/admin/shared-vocabularies.php:285
 msgid "Detected"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:287
-#: includes/admin/shared-vocabularies.php:386
+#: includes/admin/shared-vocabularies.php:302
+#: includes/admin/shared-vocabularies.php:405
 msgid "ago"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:291
+#: includes/admin/shared-vocabularies.php:306
 msgid "Merge"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:295 includes/admin/term-edit.php:964
+#: includes/admin/shared-vocabularies.php:310 includes/admin/term-edit.php:566
 msgid "Dismiss"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:307
+#: includes/admin/shared-vocabularies.php:322
 msgid ""
 "Tabs are ordered by priority — if the same term is covered by rows in "
 "multiple tabs, the earlier (broader-scoped) tab wins. Within a tab, rows are "
@@ -1856,7 +1892,8 @@ msgid ""
 "change their order."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:312
+#. translators: each %s is a bold tab name — 1: Taxonomies, 2: Remote Groups, 3: Local Groups, 4: Term Hierarchies, 5: Individual Terms
+#: includes/admin/shared-vocabularies.php:327
 #, php-format
 msgid ""
 "Each row defines a remote site to mirror terms from. Rows in the %1$s tab "
@@ -1866,7 +1903,8 @@ msgid ""
 "descendants; %5$s rows mirror just selected terms."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:326
+#. translators: each %s is a bold tab name — 1: Taxonomies, 2: Term Hierarchies, 3: Individual Terms
+#: includes/admin/shared-vocabularies.php:341
 #, php-format
 msgid ""
 "Each row defines a remote site and taxonomy to mirror terms from. Rows in "
@@ -1874,233 +1912,242 @@ msgid ""
 "and branches of their descendants; %3$s rows mirror just selected terms."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:368
+#: includes/admin/shared-vocabularies.php:386
 msgid "+ Add source"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:375
-#: includes/shortcodes/class-peer-browse.php:262
+#: includes/admin/shared-vocabularies.php:393
+#: includes/shortcodes/class-peer-browse.php:272
 #: blocks/peer-posts/src/index.js:72 blocks/peer-posts/src/index.js:109
 msgid "Source"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:376
+#: includes/admin/shared-vocabularies.php:394
 msgid "Detail"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:377
+#: includes/admin/shared-vocabularies.php:395
 msgid "Last synced"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:387
+#: includes/admin/shared-vocabularies.php:406
 msgid "Never"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:400
+#. translators: %d: number of terms
+#: includes/admin/shared-vocabularies.php:419
 #, php-format
 msgid "%d term"
 msgid_plural "%d terms"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/shared-vocabularies.php:419
+#: includes/admin/shared-vocabularies.php:438
 msgid "Sync now"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:425
+#: includes/admin/shared-vocabularies.php:444
 msgid "Remove"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:435
+#: includes/admin/shared-vocabularies.php:454
 msgid "No sources configured for this scope yet."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:447
+#. translators: Keep %scope% and %peer% as they are: they are replaced with the source type and the peer site name
+#: includes/admin/shared-vocabularies.php:468
 msgid ""
 "This term is already covered by a broader %scope% source from %peer%, so it "
 "will be skipped during sync."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:448
+#. translators: Keep %scope% and %peer% as they are: they are replaced with the source type and the peer site name
+#: includes/admin/shared-vocabularies.php:469
 msgid ""
 "This term is already in another %scope% source from %peer%, so it will be "
 "skipped during sync."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:544
+#: includes/admin/shared-vocabularies.php:479
 msgid "Individual terms"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:593
+#: includes/admin/shared-vocabularies.php:483
 msgid "You have unsaved changes. Leave without saving?"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:622
+#: includes/admin/shared-vocabularies.php:484
 msgid "— Select hierarchical taxonomy —"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:623
+#: includes/admin/shared-vocabularies.php:485
 msgid "— Select taxonomy —"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:653
-#: includes/admin/shared-vocabularies.php:658
+#: includes/admin/shared-vocabularies.php:486
 msgid "Could not load taxonomies"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:706
-#: includes/admin/shared-vocabularies.php:730
+#: includes/admin/shared-vocabularies.php:487
 msgid "— Select group —"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:731
+#: includes/admin/shared-vocabularies.php:488
 msgid "— Select peer site first —"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:757
-#: includes/admin/shared-vocabularies.php:762
+#: includes/admin/shared-vocabularies.php:489
 msgid "Could not load groups"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:962
+#: includes/admin/shared-vocabularies.php:493
 msgid "Select a peer site."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:963
+#: includes/admin/shared-vocabularies.php:494
 msgid "Enter a taxonomy."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:966
+#: includes/admin/shared-vocabularies.php:495
 msgid "Saving…"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:991
+#: includes/admin/shared-vocabularies.php:496
 msgid "Continue?"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:997
+#: includes/admin/shared-vocabularies.php:497
 msgid "Review conflicts above, then save again."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:1011
+#: includes/admin/shared-vocabularies.php:501
 msgid "Edit Vocabulary Source"
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:1057
+#: includes/admin/shared-vocabularies.php:502
 msgid ""
 "Remove this source? All delegation to terms from this source will end, "
 "regardless of scope."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:1110
+#: includes/admin/shared-vocabularies.php:503
 msgid "Sync timed out — the remote site may be slow or unreachable."
 msgstr ""
 
-#: includes/admin/shared-vocabularies.php:1134
+#: includes/admin/shared-vocabularies.php:504
 msgid ""
 "Merge this orphaned term into the active term? Posts will be reassigned and "
 "an archive redirect created. This cannot be undone."
 msgstr ""
 
-#: includes/admin/shared-vocabulary-sync.php:54
+#. translators: 1: synced count, 2: created count, 3: renamed count
+#: includes/admin/shared-vocabulary-sync.php:70
 #, php-format
 msgid "%1$d synced, %2$d created, %3$d renamed"
 msgstr ""
 
-#: includes/admin/shared-vocabulary-sync.php:61
+#. translators: %d: number of terms skipped
+#: includes/admin/shared-vocabulary-sync.php:77
 #, php-format
 msgid "%d skipped"
 msgstr ""
 
-#: includes/admin/shared-vocabulary-sync.php:65
+#. translators: %d: number of orphaned terms
+#: includes/admin/shared-vocabulary-sync.php:81
 #, php-format
 msgid "%d orphaned"
 msgstr ""
 
-#: includes/admin/shared-vocabulary-sync.php:69
+#. translators: %d: number of relationship rows
+#: includes/admin/shared-vocabulary-sync.php:85
 #, php-format
 msgid "%d relationship row written"
 msgid_plural "%d relationship rows written"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/shared-vocabulary-sync.php:73
+#. translators: %d: number of merge proposals
+#: includes/admin/shared-vocabulary-sync.php:89
 #, php-format
 msgid "%d merge proposal"
 msgid_plural "%d merge proposals"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/shared-vocabulary-sync.php:125
+#: includes/admin/shared-vocabulary-sync.php:143
 msgid "Missing taxonomy."
 msgstr ""
 
-#: includes/admin/shared-vocabulary-sync.php:132
+#. translators: %s: link type slug
+#: includes/admin/shared-vocabulary-sync.php:150
 #, php-format
 msgid "Link type not found: %s"
 msgstr ""
 
-#: includes/admin/shared-vocabulary-sync.php:138
-#: includes/admin/shared-vocabulary-sync.php:857
+#: includes/admin/shared-vocabulary-sync.php:156
+#: includes/admin/shared-vocabulary-sync.php:906
 msgid "Cannot resolve peer site URL."
 msgstr ""
 
-#: includes/admin/shared-vocabulary-sync.php:148
+#: includes/admin/shared-vocabulary-sync.php:166
 msgid ""
 "Relationship delegation skipped — peer site does not have HyperTaxonomy "
 "active."
 msgstr ""
 
-#: includes/admin/shared-vocabulary-sync.php:519
+#. translators: 1: term slug, 2: error message
+#: includes/admin/shared-vocabulary-sync.php:561
 #, php-format
 msgid "Failed to create term \"%1$s\": %2$s"
 msgstr ""
 
-#: includes/admin/shared-vocabulary-sync.php:549
+#: includes/admin/shared-vocabulary-sync.php:593
 msgid "Remote group scope requires HyperTaxonomy to be active."
 msgstr ""
 
-#: includes/admin/shared-vocabulary-sync.php:563
+#: includes/admin/shared-vocabulary-sync.php:606
 msgid "Missing peer site or remote group slug."
 msgstr ""
 
-#: includes/admin/shared-vocabulary-sync.php:579
+#: includes/admin/shared-vocabulary-sync.php:629
+msgid "Could not create local group: "
+msgstr ""
+
+#: includes/admin/shared-vocabulary-sync.php:817
+msgid "Group scope requires HyperTaxonomy to be active."
+msgstr ""
+
+#: includes/admin/shared-vocabulary-sync.php:827
+msgid "Group scope: no group_id configured."
+msgstr ""
+
+#. translators: HTTP status code
+#: includes/admin/shared-vocabulary-sync.php:1100
 #, php-format
 msgid "Remote group endpoint returned HTTP %d."
 msgstr ""
 
-#: includes/admin/shared-vocabulary-sync.php:586
+#: includes/admin/shared-vocabulary-sync.php:1104
 msgid "Invalid response from remote group endpoint."
 msgstr ""
 
-#: includes/admin/shared-vocabulary-sync.php:602
-msgid "Could not create local group: "
-msgstr ""
-
-#: includes/admin/shared-vocabulary-sync.php:769
-msgid "Group scope requires HyperTaxonomy to be active."
-msgstr ""
-
-#: includes/admin/shared-vocabulary-sync.php:779
-msgid "Group scope: no group_id configured."
-msgstr ""
-
-#: includes/admin/shared-vocabulary-sync.php:1067
-#: includes/core/delegated-identity.php:579
-#: includes/core/delegated-identity.php:921
+#. translators: %d: HTTP status code
+#: includes/admin/shared-vocabulary-sync.php:1147
+#: includes/core/delegated-identity.php:597
+#: includes/core/delegated-identity.php:1043
 #, php-format
 msgid "Remote site returned HTTP %d."
 msgstr ""
 
-#: includes/admin/shared-vocabulary-sync.php:1357
+#: includes/admin/shared-vocabulary-sync.php:1541
 msgid "HyperTaxonomy not active — cannot register remote relationship types."
 msgstr ""
 
-#: includes/admin/shared-vocabulary-sync.php:1371
+#: includes/admin/shared-vocabulary-sync.php:1555
 msgid "Peer site does not have HyperTaxonomy active."
 msgstr ""
 
-#: includes/admin/shared-vocabulary-sync.php:1372
+#: includes/admin/shared-vocabulary-sync.php:1556
 msgid "Relationship types endpoint returned an unexpected status."
 msgstr ""
 
@@ -2133,62 +2180,59 @@ msgstr ""
 msgid "(anonymous)"
 msgstr ""
 
-#: includes/admin/suggested-links-admin.php:237
+#: includes/admin/suggested-links-admin.php:241
 msgid "(deleted term)"
 msgstr ""
 
-#: includes/admin/suggested-links-admin.php:250
+#: includes/admin/suggested-links-admin.php:254
 msgid "— unrecognized —"
 msgstr ""
 
-#: includes/admin/suggested-links-admin.php:294
-#: includes/admin/suggested-links-admin.php:297
+#: includes/admin/suggested-links-admin.php:298
+#: includes/admin/suggested-links-admin.php:301
 msgid "Edit term"
 msgstr ""
 
-#: includes/admin/suggested-links-admin.php:314
-#: includes/admin/term-edit.php:961
+#: includes/admin/suggested-links-admin.php:313
+#: includes/admin/term-edit.php:563
 msgid "Accept"
 msgstr ""
 
-#: includes/admin/suggested-links-admin.php:320
+#: includes/admin/suggested-links-admin.php:319
 msgid "Enable link type"
 msgstr ""
 
-#: includes/admin/suggested-links-admin.php:324
+#: includes/admin/suggested-links-admin.php:323
 msgid "Add WordPress peer"
 msgstr ""
 
-#: includes/admin/suggested-links-admin.php:325
+#: includes/admin/suggested-links-admin.php:324
 msgid "Add link type"
 msgstr ""
 
-#: includes/admin/suggested-links-admin.php:360
+#: includes/admin/suggested-links-admin.php:359
 msgid ""
-"No matching link type found. Create one at Terms → Peer Sites and try again."
-msgstr ""
-
-#: includes/admin/term-edit.php:50
-msgid "Looking up…"
+"No matching link type found. Create one at Terms → TermConnect Peer Sites "
+"and try again."
 msgstr ""
 
 #: includes/admin/term-edit.php:51
-msgid "Delegating…"
+msgid "Looking up…"
 msgstr ""
 
 #: includes/admin/term-edit.php:52
+msgid "Delegating…"
+msgstr ""
+
+#: includes/admin/term-edit.php:53
 msgid "Refreshing…"
 msgstr ""
 
-#: includes/admin/term-edit.php:54
+#: includes/admin/term-edit.php:55
 msgid "No term with this slug found on the selected peer site."
 msgstr ""
 
-#: includes/admin/term-edit.php:55
-msgid ""
-"End delegation? The original description and local links will be restored."
-msgstr ""
-
+#. translators: %1$s: "Yes" or "No" for the sync name, %2$s: "Yes" or "No" for the sync description
 #: includes/admin/term-edit.php:57
 #, php-format
 msgid ""
@@ -2225,6 +2269,7 @@ msgid ""
 "archives."
 msgstr ""
 
+#. translators: %s: link to Peer Sites admin page
 #: includes/admin/term-edit.php:204
 #, php-format
 msgid ""
@@ -2240,406 +2285,713 @@ msgstr ""
 msgid "Overridden by delegated link"
 msgstr ""
 
+#. translators: %s: link type label
 #: includes/admin/term-edit.php:367
 #, php-format
 msgid "Remove %s link"
 msgstr ""
 
-#: includes/admin/term-edit.php:381
+#: includes/admin/term-edit.php:382
 msgid "Delegated (read-only)"
 msgstr ""
 
-#: includes/admin/term-edit.php:392 includes/admin/term-edit.php:395
-#: includes/admin/term-list.php:216
+#: includes/admin/term-edit.php:395 includes/admin/term-edit.php:398
+#: includes/admin/term-list.php:220
 msgid "Add external link"
 msgstr ""
 
-#: includes/admin/term-edit.php:399
+#: includes/admin/term-edit.php:403
 msgid ""
 "Link this term to external services (Wikidata, Wikipedia, etc.) and peer "
 "WordPress sites. These identifiers power cross-site post discovery, synonym "
 "matching, and \"See also\" links on term archives."
 msgstr ""
 
-#: includes/admin/term-edit.php:406
+#: includes/admin/term-edit.php:411
 msgid "Back"
 msgstr ""
 
-#: includes/admin/term-edit.php:441
+#: includes/admin/term-edit.php:450
 msgid "Pick category…"
 msgstr ""
 
-#: includes/admin/term-edit.php:446
+#: includes/admin/term-edit.php:455
 msgid "Filter categories…"
 msgstr ""
 
-#: includes/admin/term-edit.php:451
+#: includes/admin/term-edit.php:460
 msgid "Refresh from feed"
 msgstr ""
 
-#: includes/admin/term-edit.php:458
+#: includes/admin/term-edit.php:467
 msgid "ID"
 msgstr ""
 
-#: includes/admin/term-edit.php:655
+#: includes/admin/term-edit.php:487
 msgid "No categories found. Check the feed URL and try refreshing."
 msgstr ""
 
-#: includes/admin/term-edit.php:662
+#: includes/admin/term-edit.php:488
 msgid "Failed to load categories."
 msgstr ""
 
-#: includes/admin/term-edit.php:674
+#: includes/admin/term-edit.php:489
 msgid "No matches."
 msgstr ""
 
-#: includes/admin/term-edit.php:931
+#: includes/admin/term-edit.php:531
 msgid "Suggested identifiers"
 msgstr ""
 
-#: includes/admin/term-edit.php:938
+#. translators: %d: number of pending suggestions
+#: includes/admin/term-edit.php:538
 #, php-format
 msgid "%d pending suggestion"
 msgid_plural "%d pending suggestions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/term-list.php:72
+#: includes/admin/term-list.php:76
 msgid "All External Links"
 msgstr ""
 
-#: includes/admin/term-list.php:73
+#: includes/admin/term-list.php:77
 msgid "With External Links"
 msgstr ""
 
-#: includes/admin/term-list.php:74
+#: includes/admin/term-list.php:78
 msgid "No External Links"
 msgstr ""
 
-#: includes/admin/term-list.php:75
+#: includes/admin/term-list.php:79
 msgid "By Link Type"
 msgstr ""
 
-#: includes/admin/term-list.php:81
+#: includes/admin/term-list.php:85
 msgid "All Sync Status"
 msgstr ""
 
-#: includes/admin/term-list.php:82
+#: includes/admin/term-list.php:86
 msgid "Not Delegated"
 msgstr ""
 
-#: includes/admin/term-list.php:83
+#: includes/admin/term-list.php:87
 msgid "Synced Successfully"
 msgstr ""
 
-#: includes/admin/term-list.php:84
+#: includes/admin/term-list.php:88
 msgid "With Stale Rows"
 msgstr ""
 
-#: includes/admin/term-list.php:124 includes/admin/term-list.php:126
+#: includes/admin/term-list.php:128 includes/admin/term-list.php:130
 msgid "Links"
 msgstr ""
 
-#: includes/admin/term-list.php:157 includes/admin/term-list.php:159
+#: includes/admin/term-list.php:161 includes/admin/term-list.php:163
 msgid "Sync"
 msgstr ""
 
-#: includes/admin/term-list.php:181 includes/admin/term-list.php:187
+#. translators: %d: number of stale rows
+#: includes/admin/term-list.php:185 includes/admin/term-list.php:191
 #, php-format
 msgid "%d stale relationship row"
 msgid_plural "%d stale relationship rows"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/core/delegated-identity.php:108
-#: includes/core/delegated-identity.php:546
-#: includes/core/delegated-identity.php:896
+#: includes/core/delegated-identity.php:112
+#: includes/core/delegated-identity.php:564
+#: includes/core/delegated-identity.php:1018
 msgid "Not a WordPress peer link type."
 msgstr ""
 
-#: includes/core/delegated-identity.php:113
-#: includes/core/delegated-identity.php:901
+#: includes/core/delegated-identity.php:117
+#: includes/core/delegated-identity.php:1023
 msgid "Could not determine peer site URL."
 msgstr ""
 
-#: includes/core/delegated-identity.php:120
+#: includes/core/delegated-identity.php:124
 msgid "Cannot delegate a term's identity to local site."
 msgstr ""
 
-#: includes/core/delegated-identity.php:345
+#: includes/core/delegated-identity.php:353
 msgid "Term could not be re-read after restoring."
 msgstr ""
 
-#: includes/core/delegated-identity.php:358
+#. translators: %s: comma-separated field names (name, description)
+#: includes/core/delegated-identity.php:366
 #, php-format
 msgid "Restored value was not saved (%s)."
 msgstr ""
 
-#: includes/core/delegated-identity.php:551
+#: includes/core/delegated-identity.php:569
 msgid "Could not determine peer site URL from link type."
 msgstr ""
 
-#: includes/core/delegated-identity.php:574
-#: includes/core/delegated-identity.php:591
-#: includes/core/delegated-identity.php:916
+#: includes/core/delegated-identity.php:592
+#: includes/core/delegated-identity.php:609
+#: includes/core/delegated-identity.php:1038
 msgid "Remote term not found."
 msgstr ""
 
-#: includes/core/delegated-identity.php:585
-#: includes/core/delegated-identity.php:927
+#: includes/core/delegated-identity.php:603
+#: includes/core/delegated-identity.php:1049
 msgid "Invalid response from remote site."
 msgstr ""
 
-#: includes/core/delegated-identity.php:649
+#: includes/core/delegated-identity.php:669
 msgid "No identity source set for this term."
 msgstr ""
 
-#: includes/core/delegated-identity.php:1025
+#: includes/core/delegated-identity.php:1155
 msgid "This term has no delegated identity."
 msgstr ""
 
-#: includes/core/feed-platform.php:428
+#. translators: %d: number of seconds
+#: includes/core/feed-platform.php:438
 #, php-format
 msgid "Every %d seconds (TermConnect feed)"
 msgstr ""
 
-#: includes/core/peer-site-health.php:269
+#: includes/core/helpers.php:60
+msgid "This site is listed under Blocked Sites in the TermConnect settings."
+msgstr ""
+
+#: includes/core/peer-site-health.php:274
 msgid "TermConnect peer sites"
 msgstr ""
 
-#: includes/core/peer-site-health.php:286
+#: includes/core/peer-site-health.php:291
 msgid "All TermConnect peer sites are reachable"
 msgstr ""
 
+#. translators: %s: time since the last failure, e.g. "5 mins"
+#: includes/core/peer-site-health.php:306
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/core/peer-site-health.php:307
+#: includes/core/peer-site-health.php:313
+msgid "unknown"
+msgstr ""
+
+#. translators: 1: status, 2: time since the last failure, 3: last error message
 #: includes/core/peer-site-health.php:310
+#, php-format
+msgid "%1$s (%2$s, last error: %3$s)"
+msgstr ""
+
+#: includes/core/peer-site-health.php:322
 #, php-format
 msgid "%d TermConnect peer site is unreachable or degraded"
 msgid_plural "%d TermConnect peer sites are unreachable or degraded"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/core/rest-api.php:209
+#: includes/core/rest-api.php:217
 msgid "X-TermConnect header required."
 msgstr ""
 
-#: includes/core/rest-api.php:213
+#: includes/core/rest-api.php:221
 msgid "HyperTaxonomy not active."
 msgstr ""
 
-#: includes/core/rest-api.php:219
+#: includes/core/rest-api.php:227
 msgid "Group not found."
 msgstr ""
 
-#: includes/core/rest-api.php:223
+#: includes/core/rest-api.php:231
 msgid "Group not available."
 msgstr ""
 
-#: includes/core/suggested-links.php:202
+#. translators: %s: term name
+#: includes/core/suggested-links.php:241
 #, php-format
 msgid ""
 "A new identifier suggestion for the term \"%s\" is waiting for your review"
 msgstr ""
 
-#: includes/core/suggested-links.php:208
+#. translators: 1: submitter name, 2: IP address
+#: includes/core/suggested-links.php:247
 #, php-format
 msgid "Author: %1$s (IP address: %2$s)"
 msgstr ""
 
-#: includes/core/suggested-links.php:211
+#. translators: %s: IP address
+#: includes/core/suggested-links.php:250
 #, php-format
 msgid "Author: (IP address: %s)"
 msgstr ""
 
-#: includes/core/suggested-links.php:216
+#. translators: %s: email address
+#: includes/core/suggested-links.php:255
 #, php-format
 msgid "Email: %s"
 msgstr ""
 
-#: includes/core/suggested-links.php:220
+#. translators: %s: proposed URL
+#: includes/core/suggested-links.php:259
 #, php-format
 msgid "Proposed URL: %s"
 msgstr ""
 
-#: includes/core/suggested-links.php:225
+#. translators: 1: link type label, 2: matched identifier value
+#: includes/core/suggested-links.php:264
 #, php-format
 msgid "Recognized as: %1$s → %2$s"
 msgstr ""
 
-#: includes/core/suggested-links.php:236
+#. translators: %s: submitter note
+#: includes/core/suggested-links.php:273
 #, php-format
 msgid "Note: %s"
 msgstr ""
 
-#: includes/core/suggested-links.php:249
+#. translators: %s: accept URL
+#: includes/core/suggested-links.php:281
 #, php-format
 msgid "Add as external link: %s"
 msgstr ""
 
-#: includes/core/suggested-links.php:258
+#. translators: %s: term edit URL
+#: includes/core/suggested-links.php:290
 #, php-format
 msgid "Delegate identity to this peer site: %s"
 msgstr ""
 
-#: includes/core/suggested-links.php:262
+#. translators: %s: add link type URL
+#: includes/core/suggested-links.php:294
 #, php-format
 msgid "Add link type or peer site: %s"
 msgstr ""
 
-#: includes/core/suggested-links.php:263
+#: includes/core/suggested-links.php:295
 msgid ""
 "(Not a configured peer site — identity delegation requires adding it as a "
 "peer site first)"
 msgstr ""
 
-#: includes/core/suggested-links.php:267
+#. translators: %s: trash URL
+#: includes/core/suggested-links.php:299
 #, php-format
 msgid "Trash it: %s"
 msgstr ""
 
-#: includes/core/suggested-links.php:277
+#: includes/core/suggested-links.php:309
 #, php-format
 msgid "Currently %s suggestion is waiting for review."
 msgid_plural "Currently %s suggestions are waiting for review."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/core/suggested-links.php:285
+#. translators: %s: suggested identifiers admin URL
+#: includes/core/suggested-links.php:317
 #, php-format
 msgid "Review all suggestions: %s"
 msgstr ""
 
-#: includes/core/suggested-links.php:288
+#. translators: 1: site name, 2: term name
+#: includes/core/suggested-links.php:320
 #, php-format
 msgid "[%1$s] Please review: identifier suggestion for \"%2$s\""
 msgstr ""
 
-#: includes/core/suggested-links.php:411
+#: includes/core/suggested-links.php:443
 msgid "Please enter a valid URL (e.g. https://example.com/page)"
 msgstr ""
 
-#: includes/core/suggested-links.php:421
+#: includes/core/suggested-links.php:453
 msgid "Thank you!"
 msgstr ""
 
-#: includes/core/suggested-links.php:435
+#: includes/core/suggested-links.php:467
 msgid "Suggest"
 msgstr ""
 
-#: includes/core/suggested-links.php:438
+#: includes/core/suggested-links.php:470
 msgid "Optional note"
 msgstr ""
 
-#: includes/integration/class-hypertaxonomy-integration.php:296
+#. translators: 1: taxonomy name, 2: remote term slug, 3: peer site name
+#: includes/integration/class-convert-identity.php:107
+#, php-format
+msgid "The stub in %1$s stays delegated to %2$s on %3$s."
+msgstr ""
+
+#. translators: 1: taxonomy name, 2: Shared Vocabulary name, 3: remote term slug
+#: includes/integration/class-convert-identity.php:109
+#, php-format
+msgid ""
+"The stub in %1$s keeps its place in %2$s, mirroring %3$s. Nothing is "
+"recreated."
+msgstr ""
+
+#: includes/integration/class-convert-identity.php:112
+msgid "The delegation ends."
+msgstr ""
+
+#: includes/integration/class-convert-identity.php:121
+#: includes/integration/class-merge-identity.php:99
+msgid "Keep it on the redirect stub"
+msgstr ""
+
+#: includes/integration/class-convert-identity.php:126
+#: includes/integration/class-merge-identity.php:143
+msgid "Let it end"
+msgstr ""
+
+#. translators: 1: term name, 2: taxonomy name
+#: includes/integration/class-convert-identity.php:205
+#, php-format
+msgid "%1$s in %2$s"
+msgstr ""
+
+#. translators: 1: remote term slug, 2: taxonomy name, 3: peer site name
+#: includes/integration/class-convert-identity.php:210
+#, php-format
+msgid "Delegate it to %1$s in %2$s on %3$s"
+msgstr ""
+
+#: includes/integration/class-convert-identity.php:211
+#: includes/integration/class-merge-identity.php:122
+msgid ""
+"Its name and description follow the remote term; its own are kept, to "
+"restore if the delegation ends."
+msgstr ""
+
+#: includes/integration/class-convert-identity.php:215
+msgid "Leave it undelegated"
+msgstr ""
+
+#. translators: 1: Shared Vocabulary name, 2: taxonomy name, 3: peer site name, 4: comma-separated term names
+#: includes/integration/class-convert-identity.php:234
+#, php-format
+msgid ""
+"The next sync of %1$s delegates these new terms in %2$s to the terms with "
+"the same slugs on %3$s, and replaces their names and descriptions: %4$s."
+msgstr ""
+
+#. translators: 1: term name, 2: remote term slug
+#. translators: 1: source term name, 2: remote term slug
+#: includes/integration/class-convert-identity.php:371
+#: includes/integration/class-merge-identity.php:368
+#, php-format
+msgid "%1$s: the delegation to %2$s ended."
+msgstr ""
+
+#. translators: 1: term name, 2: remote term slug
+#. translators: 1: source term name, 2: remote term slug
+#: includes/integration/class-convert-identity.php:374
+#: includes/integration/class-merge-identity.php:354
+#, php-format
+msgid "%1$s: its redirect stub keeps the delegation to %2$s."
+msgstr ""
+
+#. translators: 1: term name, 2: remote term slug
+#: includes/integration/class-convert-identity.php:377
+#, php-format
+msgid "%1$s: the delegation to %2$s ended with the old term."
+msgstr ""
+
+#. translators: 1: term name, 2: error message
+#: includes/integration/class-convert-identity.php:394
+#, php-format
+msgid "%1$s: the new term could not be delegated: %2$s"
+msgstr ""
+
+#. translators: 1: term name, 2: remote term slug, 3: taxonomy name
+#: includes/integration/class-convert-identity.php:396
+#, php-format
+msgid "%1$s: the new term is delegated to %2$s in %3$s."
+msgstr ""
+
+#: includes/integration/class-hypertaxonomy-integration.php:304
 msgid "Discover Relationship Types from Peer"
 msgstr ""
 
-#: includes/integration/class-hypertaxonomy-integration.php:297
+#: includes/integration/class-hypertaxonomy-integration.php:305
 msgid ""
 "Fetch storage-only custom relationship type definitions from a peer site "
 "running HyperTaxonomy and import them as delegated types."
 msgstr ""
 
-#: includes/integration/class-hypertaxonomy-integration.php:306
+#: includes/integration/class-hypertaxonomy-integration.php:314
 msgid "Discover types"
 msgstr ""
 
-#: includes/integration/class-hypertaxonomy-integration.php:321
+#: includes/integration/class-hypertaxonomy-integration.php:329
 msgid "Discovering…"
 msgstr ""
 
-#: includes/integration/class-hypertaxonomy-integration.php:327
+#: includes/integration/class-hypertaxonomy-integration.php:335
 msgid "Peer site has HyperTaxonomy but no custom relationship types."
 msgstr ""
 
-#: includes/integration/class-hypertaxonomy-integration.php:329
+#: includes/integration/class-hypertaxonomy-integration.php:337
 msgid "created"
 msgstr ""
 
-#: includes/integration/class-hypertaxonomy-integration.php:329
+#: includes/integration/class-hypertaxonomy-integration.php:337
 msgid "updated"
 msgstr ""
 
-#: includes/integration/class-hypertaxonomy-integration.php:370
+#. translators: 1: created count, 2: updated count
+#: includes/integration/class-hypertaxonomy-integration.php:378
 #, php-format
 msgid "Sync complete: %1$d created, %2$d updated."
 msgstr ""
 
-#: includes/shortcodes/class-external-post-list.php:674
+#. translators: 1: target term name, 2: comma-separated link type names
+#: includes/integration/class-hypertaxonomy-integration.php:574
+#, php-format
+msgid "%1$s gets the link types it doesn't have: %2$s."
+msgstr ""
+
+#. translators: %s: comma-separated link type names
+#: includes/integration/class-hypertaxonomy-integration.php:576
+#, php-format
+msgid "The new terms get these link types: %s."
+msgstr ""
+
+#. translators: 1: target term name, 2: comma-separated link type names
+#: includes/integration/class-hypertaxonomy-integration.php:581
+#, php-format
+msgid ""
+"%1$s keeps its own %2$s links; the merged terms' stay on the redirect stubs, "
+"or are deleted without stubs."
+msgstr ""
+
+#. translators: 1: taxonomy name, 2: comma-separated link type names
+#: includes/integration/class-hypertaxonomy-integration.php:583
+#, php-format
+msgid ""
+"Link types that %1$s doesn't allow (%2$s) stay on the redirect stubs, or are "
+"deleted without stubs."
+msgstr ""
+
+#. translators: %s: comma-separated link type names
+#: includes/integration/class-hypertaxonomy-integration.php:589
+#, php-format
+msgid "External links: %s"
+msgstr ""
+
+#: includes/integration/class-hypertaxonomy-integration.php:593
+msgid "Each stub keeps the links of the term it replaces."
+msgstr ""
+
+#. translators: 1: Shared Vocabulary name, 2: remote term slug
+#: includes/integration/class-merge-identity.php:102
+#, php-format
+msgid ""
+"The stub keeps its place in %1$s, mirroring %2$s, and redirects visitors to "
+"the target. Nothing is recreated."
+msgstr ""
+
+#. translators: 1: remote term slug, 2: peer site name
+#: includes/integration/class-merge-identity.php:104
+#, php-format
+msgid ""
+"The stub stays delegated to %1$s on %2$s and redirects visitors to the "
+"target."
+msgstr ""
+
+#. translators: 1: target term name, 2: remote term slug, 3: target's new slug
+#: includes/integration/class-merge-identity.php:116
+#, php-format
+msgid ""
+"%1$s mirrors %2$s instead, so its slug becomes %3$s (its archive address "
+"changes)."
+msgstr ""
+
+#. translators: 1: target term name, 2: remote term slug, 3: peer site name
+#: includes/integration/class-merge-identity.php:119
+#, php-format
+msgid "%1$s is delegated to %2$s on %3$s instead."
+msgstr ""
+
+#. translators: 1: Shared Vocabulary name, 2: remote term slug, 3: peer site name
+#: includes/integration/class-merge-identity.php:126
+#, php-format
+msgid "Then the next sync of %1$s delegates it to %2$s on %3$s instead."
+msgstr ""
+
+#: includes/integration/class-merge-identity.php:129
+msgid "Move it to the target"
+msgstr ""
+
+#: includes/integration/class-merge-identity.php:137
+msgid ""
+"The delegation ends with the term. Its group membership moves to the target."
+msgstr ""
+
+#. translators: 1: target term name, 2: remote term slug, 3: peer site name
+#: includes/integration/class-merge-identity.php:193
+#, php-format
+msgid "%1$s keeps its own delegation, to %2$s on %3$s."
+msgstr ""
+
+#. translators: 1: target term name, 2: group name, 3: Shared Vocabulary name, 4: target slug, 5: peer site name
+#: includes/integration/class-merge-identity.php:217
+#, php-format
+msgid ""
+"%1$s joins the group %2$s, which %3$s mirrors. Unless it takes this "
+"delegation, the next sync delegates it to the term with the slug %4$s on "
+"%5$s, if there is one, and replaces its name and description."
+msgstr ""
+
+#. translators: 1: source term name, 2: remote term slug
+#: includes/integration/class-merge-identity.php:362
+#, php-format
+msgid "%1$s: the target is now delegated to %2$s."
+msgstr ""
+
+#. translators: 1: source term name, 2: remote term slug, 3: error message
+#: includes/integration/class-merge-identity.php:364
+#, php-format
+msgid "%1$s: the delegation to %2$s could not be moved to the target: %3$s"
+msgstr ""
+
+#. translators: 1: Shared Vocabulary name, 2: remote term slug, 3: peer site name
+#: includes/integration/class-operation-identity.php:167
+#, php-format
+msgid ""
+"The next sync of %1$s creates the term again (with no posts) and delegates "
+"it to %2$s on %3$s."
+msgstr ""
+
+#. translators: 1: remote term slug, 2: peer site name
+#: includes/integration/class-operation-identity.php:171
+#, php-format
+msgid "%1$s no longer exists on %2$s, so nothing brings it back."
+msgstr ""
+
+#. translators: %s: Shared Vocabulary name
+#: includes/integration/class-operation-identity.php:175
+#, php-format
+msgid ""
+"%s stops mirroring this hierarchy: on its next sync, the terms under it lose "
+"their delegation, unless another source covers them."
+msgstr ""
+
+#. translators: %s: Shared Vocabulary name
+#: includes/integration/class-operation-identity.php:179
+#, php-format
+msgid "It is removed from the terms %s mirrors."
+msgstr ""
+
+#: includes/integration/class-operation-identity.php:181
+msgid "The delegation ends with the term."
+msgstr ""
+
+#. translators: 1: term name, 2: remote term slug, 3: peer site name
+#: includes/integration/class-operation-identity.php:210
+#, php-format
+msgid "%1$s is delegated to %2$s on %3$s"
+msgstr ""
+
+#. translators: 1: term name, 2: remote term slug, 3: peer site name, 4: Shared Vocabulary name
+#: includes/integration/class-operation-identity.php:212
+#, php-format
+msgid "%1$s mirrors %2$s on %3$s (%4$s)"
+msgstr ""
+
+#. translators: 1: peer site name, 2: remote term slug
+#: includes/integration/class-operation-identity.php:229
+#, php-format
+msgid ""
+"%1$s could not be reached to check whether %2$s still exists. The choices "
+"below assume it does."
+msgstr ""
+
+#: includes/integration/class-operation-identity.php:241
+msgid "A redirect stub would be delegated again, so this needs no stub."
+msgstr ""
+
+#. translators: %s: comma-separated peer site names
+#: includes/integration/class-vocabulary-coverage.php:99
+#, php-format
+msgid ""
+"Could not reach %s to check what its Shared Vocabularies cover. The choices "
+"below leave those out."
+msgstr ""
+
+#: includes/shortcodes/class-external-post-list.php:712
 msgid "Invalid post."
 msgstr ""
 
-#: includes/shortcodes/class-external-post-list.php:1561
-#: includes/shortcodes/class-peer-browse.php:319
-#: includes/shortcodes/class-peer-browse.php:717
+#: includes/shortcodes/class-external-post-list.php:1626
+#: includes/shortcodes/class-peer-browse.php:333
+#: includes/shortcodes/class-peer-browse.php:760
 msgid "Load more"
 msgstr ""
 
-#: includes/shortcodes/class-peer-browse.php:56
+#: includes/shortcodes/class-peer-browse.php:58
 #: blocks/peer-browse/src/index.js:101
 msgid "Recently updated"
 msgstr ""
 
-#: includes/shortcodes/class-peer-browse.php:58
+#: includes/shortcodes/class-peer-browse.php:60
 #: blocks/peer-browse/src/index.js:102
 msgid "Newest"
 msgstr ""
 
-#: includes/shortcodes/class-peer-browse.php:60
+#: includes/shortcodes/class-peer-browse.php:62
 #: blocks/peer-browse/src/index.js:103
 msgid "Title"
 msgstr ""
 
-#: includes/shortcodes/class-peer-browse.php:62
+#: includes/shortcodes/class-peer-browse.php:64
 #: blocks/peer-browse/src/index.js:104
 msgid "Relevance (grouped by site)"
 msgstr ""
 
-#: includes/shortcodes/class-peer-browse.php:210
-#: includes/shortcodes/class-peer-browse.php:718
+#: includes/shortcodes/class-peer-browse.php:218
+#: includes/shortcodes/class-peer-browse.php:761
 msgid "Choose one or more topics to see related posts."
 msgstr ""
 
-#: includes/shortcodes/class-peer-browse.php:235
+#: includes/shortcodes/class-peer-browse.php:245
 msgid "Topics"
 msgstr ""
 
-#: includes/shortcodes/class-peer-browse.php:244
+#: includes/shortcodes/class-peer-browse.php:254
 msgid "Add a topic…"
 msgstr ""
 
-#: includes/shortcodes/class-peer-browse.php:252
-#: includes/shortcodes/class-peer-browse.php:253
+#: includes/shortcodes/class-peer-browse.php:262
+#: includes/shortcodes/class-peer-browse.php:263
 msgid "Match"
 msgstr ""
 
-#: includes/shortcodes/class-peer-browse.php:254
+#: includes/shortcodes/class-peer-browse.php:264
 msgid "Any"
 msgstr ""
 
-#: includes/shortcodes/class-peer-browse.php:255
+#: includes/shortcodes/class-peer-browse.php:265
 msgid "All"
 msgstr ""
 
-#: includes/shortcodes/class-peer-browse.php:264
+#: includes/shortcodes/class-peer-browse.php:274
 #: blocks/peer-browse/src/index.js:92 blocks/peer-posts/src/index.js:117
 msgid "Local + peers"
 msgstr ""
 
-#: includes/shortcodes/class-peer-browse.php:265
+#: includes/shortcodes/class-peer-browse.php:275
 #: blocks/peer-browse/src/index.js:93 blocks/peer-posts/src/index.js:116
 msgid "Peers only"
 msgstr ""
 
-#: includes/shortcodes/class-peer-browse.php:273
+#: includes/shortcodes/class-peer-browse.php:283
 msgid "Sort"
 msgstr ""
 
-#: includes/shortcodes/class-peer-browse.php:297
-#: includes/shortcodes/class-peer-browse.php:716
+#: includes/shortcodes/class-peer-browse.php:309
+#: includes/shortcodes/class-peer-browse.php:759
 msgid "Remove topic"
 msgstr ""
 
-#: includes/shortcodes/class-peer-browse.php:719
+#: includes/shortcodes/class-peer-browse.php:762
 msgid "No matching posts found."
 msgstr ""
 
@@ -2771,8 +3123,10 @@ msgstr ""
 msgid "Meta template"
 msgstr ""
 
-#: blocks/peer-browse/src/index.js:195
-msgid "Tokens: {date} {modified} {label} {hostname} {author}."
+#: blocks/peer-browse/src/index.js:195 blocks/peer-posts/src/index.js:298
+msgid ""
+"Template for the meta line below each title. Tokens: {date}, {modified}, "
+"{label}, {hostname}, {origin}, {author}. Leave empty to hide."
 msgstr ""
 
 #: blocks/peer-browse/src/index.js:198
@@ -2963,17 +3317,11 @@ msgid "Template (style variant)"
 msgstr ""
 
 #: blocks/peer-posts/src/index.js:291
-msgid "CSS class suffix added as tc-result-{template}."
+msgid "CSS class suffix added as tconn-result-{template}."
 msgstr ""
 
 #: blocks/peer-posts/src/index.js:296
 msgid "Meta line"
-msgstr ""
-
-#: blocks/peer-posts/src/index.js:298
-msgid ""
-"Template for the meta line below each title. Tokens: {date}, {label}, "
-"{hostname}, {origin}. Leave empty to hide."
 msgstr ""
 
 #: blocks/peer-posts/src/index.js:305
@@ -2983,7 +3331,7 @@ msgstr ""
 #: blocks/peer-posts/src/index.js:307
 msgid ""
 "HTML inserted before each result item. Tokens: {title}, {url}, {date}, "
-"{excerpt}, {label}, {hostname}, {origin}."
+"{modified}, {excerpt}, {label}, {hostname}, {origin}, {author}."
 msgstr ""
 
 #: blocks/peer-posts/src/index.js:314

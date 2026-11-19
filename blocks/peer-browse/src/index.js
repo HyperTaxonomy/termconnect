@@ -192,7 +192,7 @@ function Edit( { attributes, setAttributes } ) {
 						label={ __( 'Meta template', 'termconnect' ) }
 						value={ meta }
 						onChange={ ( v ) => setAttributes( { meta: v } ) }
-						help={ __( 'Tokens: {date} {modified} {label} {hostname} {author}.', 'termconnect' ) }
+						help={ __( 'Template for the meta line below each title. Tokens: {date}, {modified}, {label}, {hostname}, {origin}, {author}. Leave empty to hide.', 'termconnect' ) }
 					/>
 					<TextControl
 						label={ __( 'Prepend', 'termconnect' ) }

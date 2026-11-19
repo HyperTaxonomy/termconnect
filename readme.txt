@@ -1,7 +1,6 @@
-=== TermConnect – External Links for Taxonomy Terms – peer posts, RSS/Atom feed aggregation, FOAF-style related content discovery ===
+=== TermConnect – External Links for Taxonomy Terms ===
 Tags: taxonomy, peer sites, external links, external service, Wikidata, RSS, feeds, related posts
 Contributors: eugenevv
-Author: Eugene Weinstein
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -64,7 +63,7 @@ Works with any WordPress site. HyperTaxonomy adds relevance scoring and synonym 
 
 **FOAF Peer Discovery**
 * When a HyperTaxonomy-enabled peer returns `htax_term_peers` in post responses, TermConnect caches those peer connections
-* `foaf_depth` attribute on `[tc_peer_posts]` follows discovered connections up to a configurable global cap
+* `foaf_depth` attribute on `[tconn_peer_posts]` follows discovered connections up to a configurable global cap
 * Passively builds a richer peer network from a single configured starting point
 
 **External Posts for HyperTaxonomy Consumers**
@@ -73,40 +72,40 @@ Works with any WordPress site. HyperTaxonomy adds relevance scoring and synonym 
 * No configuration required, and TermConnect does not depend on or reference any specific consumer plugin
 
 **Admin**
-* **Terms → Peer Sites** — enable/disable/reorder/add/edit/delete link types; per-site cache controls (Clear Cache, Poll Now)
+* **Terms → TermConnect Peer Sites** — enable/disable/reorder/add/edit/delete link types; per-site cache controls (Clear Cache, Poll Now)
 * **Terms → Shared Vocabularies** — configure vocabulary mirror sources by peer site and taxonomy
 * **Links column** on taxonomy term list tables — sortable link count per term, with filter dropdown
 * **Settings → TermConnect** — enabled taxonomies, FOAF depth cap, blocked sites, cache TTLs, See Also format
 
 = Shortcodes & Blocks =
 
-**`[tc_peer_posts]`** — Fetch and display related posts from configured peer WordPress sites and RSS/Atom feeds. Only renders on singular pages. Set `scope="all"` to also blend in this site's own matching posts (local site as a pseudo-peer); when HyperTaxonomy is active the local side is relevance-ranked via its search index.
+**`[tconn_peer_posts]`** — Fetch and display related posts from configured peer WordPress sites and RSS/Atom feeds. Only renders on singular pages. Set `scope="all"` to also blend in this site's own matching posts (local site as a pseudo-peer); when HyperTaxonomy is active the local side is relevance-ranked via its search index.
 
 ```
-[tc_peer_posts]
+[tconn_peer_posts]
 
-[tc_peer_posts orderby="date" per_page="3"]
+[tconn_peer_posts orderby="date" per_page="3"]
 
-[tc_peer_posts foaf_depth="1" show_thumbnail="true"]
+[tconn_peer_posts foaf_depth="1" show_thumbnail="true"]
 
-[tc_peer_posts link_types="my-blog" taxonomy="post_tag"]
+[tconn_peer_posts link_types="my-blog" taxonomy="post_tag"]
 ```
 
-**`[tc_peer_browse]`** — An interactive topic browser: visitors pick terms and see matching posts from this site and configured peers/feeds, updating live with a Load-more button. Match Any (OR) or All (AND); local site is just another source. Works on any page; on a term archive it starts with that term selected.
+**`[tconn_peer_browse]`** — An interactive topic browser: visitors pick terms and see matching posts from this site and configured peers/feeds, updating live with a Load-more button. Match Any (OR) or All (AND); local site is just another source. Works on any page; on a term archive it starts with that term selected.
 
 ```
-[tc_peer_browse taxonomy="post_tag"]
+[tconn_peer_browse taxonomy="post_tag"]
 
-[tc_peer_browse taxonomy="post_tag" terms="javascript,react" match="all"]
+[tconn_peer_browse taxonomy="post_tag" terms="javascript,react" match="all"]
 
-[tc_peer_browse columns="3" show_scope="true" show_sort="true"]
+[tconn_peer_browse columns="3" show_scope="true" show_sort="true"]
 ```
 
-To blend peer/feed posts together with this site's own related posts in one block, set `scope="all"` on `[tc_peer_posts]` (or the Peer Posts block's Source = Local + peers). When HyperTaxonomy is active the local side is relevance-ranked via its search index.
+To blend peer/feed posts together with this site's own related posts in one block, set `scope="all"` on `[tconn_peer_posts]` (or the Peer Posts block's Source = Local + peers). When HyperTaxonomy is active the local side is relevance-ranked via its search index.
 
-The **Peer Posts** and **Peer Browse** Gutenberg blocks are the block-editor equivalents of `[tc_peer_posts]` and `[tc_peer_browse]`, available in the block inserter under **TermConnect**.
+The **Peer Posts** and **Peer Browse** Gutenberg blocks are the block-editor equivalents of `[tconn_peer_posts]` and `[tconn_peer_browse]`, available in the block inserter under **TermConnect**.
 
-= Key Attributes for [tc_peer_posts] =
+= Key Attributes for [tconn_peer_posts] =
 
 Key attributes: `link_types`, `taxonomy`, `match`, `scope` (`peers` or `all` to also blend in this site's own matching posts), `orderby` (including `peer:asc,relevance:desc` to group results by source), `foaf_depth`, `require_ht`, `peer_expand`, `days_before` and `days_after` (only posts published or updated within that many days before or after the current post), plus standard display attributes (`format`, `columns`, `show_thumbnail`, `meta`, etc.).
 
@@ -132,7 +131,7 @@ Configure in **Settings → TermConnect → See Also**: global enable/disable, i
 1. Upload plugin files to `/wp-content/plugins/termconnect/`
 2. Activate through the Plugins screen
 3. Go to **Settings → TermConnect** to select which taxonomies to enable
-4. Go to **Terms → Peer Sites** to enable link types and add peer site connections
+4. Go to **Terms → TermConnect Peer Sites** to enable link types and add peer site connections
 
 = Optional =
 
@@ -140,7 +139,7 @@ Install **HyperTaxonomy** for enhanced scoring: synonym expansion, relevance-wei
 
 == Developer Reference ==
 
-For the complete PHP API, filters, REST API fields, and settings keys, see the Developer Reference at https://hypertaxonomy.org/termconnect/developer-reference/ (source in `docs/developer-reference/` included in the plugin).
+For the complete PHP API, filters, REST API fields, and settings keys, see the Developer Reference at https://hypertaxonomy.org/termconnect/developer-reference/.
 
 == Frequently Asked Questions ==
 
@@ -160,17 +159,21 @@ When a HyperTaxonomy-enabled peer returns post results, each post's response inc
 
 = Can I use feed types without WordPress peers? =
 
-Yes. Create a feed link type (Platform = RSS / Atom feed), map your terms to feed categories, and use `[tc_peer_posts]` — it queries both WordPress peers and feed caches in the same request and merges results.
+Yes. Create a feed link type (Platform = RSS / Atom feed), map your terms to feed categories, and use `[tconn_peer_posts]` — it queries both WordPress peers and feed caches in the same request and merges results.
 
 == Troubleshooting ==
 
-**No peer posts appearing:** Verify (1) at least one link type with Platform = WordPress peer is enabled, (2) the current post's terms have peer slugs set on the term edit screen, (3) the peer site is reachable. Check **Terms → Peer Sites** for per-site cache status.
+**No peer posts appearing:** Verify (1) at least one link type with Platform = WordPress peer is enabled, (2) the current post's terms have peer slugs set on the term edit screen, (3) the peer site is reachable. Check **Terms → TermConnect Peer Sites** for per-site cache status.
 
 **Feed posts not showing:** Verify the feed URL is correct and the poll has run (click Poll Now on the link types page). Check that the term's feed category is selected on the term edit screen.
 
 **See also not appearing:** Verify (1) the link type has Show on archives enabled, (2) the term has an identifier set, (3) the taxonomy's Archive Customization feature is enabled in HyperTaxonomy (if HyperTaxonomy is active).
 
 **Autocomplete not working:** Supported external services (Wikidata, Wikipedia, LCSH, iNaturalist, and others) offer live autocomplete. For link types with no suggest API, the field accepts free-form text only.
+
+= Where is the source code of the blocks? =
+
+The block editor scripts in `blocks/*/build/` are compiled. Their source code and build setup (`npm install`, then `npm run build`) are in the plugin's repository: https://github.com/HyperTaxonomy/termconnect
 
 == External services ==
 
@@ -188,18 +191,18 @@ TermConnect contacts outside services only for features the site owner sets up. 
 
 Other built-in link types (Grokipedia, Merriam-Webster, GeoNames, ORCID, VIAF, MeSH, Getty AAT and TGN, schema.org, GS1) have no autocomplete and are never contacted; TermConnect only builds links to them.
 
-**Peer sites and feeds.** TermConnect requests the public REST API of each WordPress site, and the RSS or Atom feed of each feed, that the site owner adds at Terms → Peer Sites. It does so to show their related posts, keep delegated terms and Shared Vocabularies in sync, suggest their terms and authors while an editor types, and detect whether they run TermConnect or HyperTaxonomy. Requests contain the term slugs, external identifiers or search text being looked up. With FOAF discovery turned on (a `foaf_depth` above 0, capped by Max FOAF Depth), TermConnect also queries peers of those peers, as reported by the peers themselves; sites listed under Blocked Sites are never contacted. These are sites the site owner chooses, so their own terms and privacy policies apply.
+**Peer sites and feeds.** TermConnect requests the public REST API of each WordPress site, and the RSS or Atom feed of each feed, that the site owner adds at Terms → TermConnect Peer Sites. It does so to show their related posts, keep delegated terms and Shared Vocabularies in sync, suggest their terms and authors while an editor types, and detect whether they run TermConnect or HyperTaxonomy. Requests contain the term slugs, external identifiers or search text being looked up. With FOAF discovery turned on (a `foaf_depth` above 0, capped by Max FOAF Depth), TermConnect also queries peers of those peers, as reported by the peers themselves; sites listed under Blocked Sites are never contacted. These are sites the site owner chooses, so their own terms and privacy policies apply.
 
 **Link suggestions.** When a visitor suggests a link for a term and admin notifications are on, and when an administrator reviews suggestions, TermConnect sends a request to the suggested URL's site to check whether it runs HyperTaxonomy. Only that site's address is used; nothing about the visitor is sent.
 
 == Screenshots ==
 
-1. [tc_peer_browse] in action on the frontend — picking terms and browsing matching posts from this site and configured peers/feeds
+1. [tconn_peer_browse] in action on the frontend — picking terms and browsing matching posts from this site and configured peers/feeds
 2. TermConnect blocks in the post editor — a Peer Posts block with its settings and a live preview of a peer site's post
 3. "See also" links and the link-suggestion button on a term archive
 4. Term edit screen — the External Links panel with knowledge-base and peer-site identifiers
 5. Delegated Identity on a term's edit screen — the term follows a peer site's term, its slug locked to the source's
-6. Terms → Peer Sites — configuring WordPress peers, RSS/Atom feeds, and link types
+6. Terms → TermConnect Peer Sites — configuring WordPress peers, RSS/Atom feeds, and link types
 7. Terms → Shared Vocabularies — mirroring terms from a peer site
 8. Comments → Link Suggestions — reviewing and accepting external-link suggestions
 9. Tags list — the Links and Sync columns TermConnect adds, with External Links and Sync Status filters
