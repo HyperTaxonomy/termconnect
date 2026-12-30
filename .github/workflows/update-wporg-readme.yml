@@ -1,0 +1,50 @@
+# Update readme.txt and the listing assets on WordPress.org without a release.
+#
+# Run by hand (Actions → Update WordPress.org readme and assets → Run workflow) after a
+# readme-only or asset-only change on main. It copies readme.txt to SVN trunk and to the
+# stable tag, and .wordpress-org/ to SVN assets/. Plugin code is never touched: code
+# changes ship only through a release (deploy-wporg.yml).
+#
+# The readme's Stable tag must name the latest GitHub release, so a readme already bumped
+# for an unreleased version (with its changelog entry) is not published early.
+#
+# Repository secrets: SVN_USERNAME and SVN_PASSWORD, as for deploy-wporg.yml.
+
+name: Update WordPress.org readme and assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wporg-deploy
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check the Stable tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          stable="$(sed -n 's/^Stable tag: *//p' readme.txt | head -1 | tr -d '\r')"
+          latest="$(gh release view --json tagName --jq .tagName)"
+          echo "stable=${stable} latest_release=${latest}"
+          [ "v${stable}" = "$latest" ] || { echo "::error::readme.txt Stable tag is '${stable}', the latest release is '${latest}'"; exit 1; }
+
+      - name: Update readme and assets on WordPress.org
+        uses: 10up/action-wordpress-plugin-asset-update@2480306f6f693672726d08b5917ea114cb2825f7 # 2.2.0
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: termconnect
+          ASSETS_DIR: .wordpress-org
+          IGNORE_OTHER_FILES: true

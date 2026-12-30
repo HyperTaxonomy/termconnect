@@ -9,6 +9,7 @@ search_enabled: true
 heading_anchors: true
 color_scheme: hypertaxonomy
 aux_links:
+  "WordPress.org": ["https://wordpress.org/plugins/termconnect/"]
   "GitHub": ["https://github.com/HyperTaxonomy/termconnect"]
   "HyperTaxonomy Suite": ["https://hypertaxonomy.org"]
 aux_links_new_tab: false
