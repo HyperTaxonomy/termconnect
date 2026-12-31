@@ -10,13 +10,13 @@ Works with any WordPress site. When [HyperTaxonomy](https://wordpress.org/plugin
 
 ## Features
 
-- **🆔 External Identifiers** — Attach Wikidata IDs, GeoNames codes, LCSH headings, and 18 more built-in types (21 in all) to any term, with live autocomplete. Generates a "See also" section on term archives and powers cross-site term matching.
-- **🔗 Link Suggestions** — Visitors suggest external links from term archives; suggestions arrive as moderated comments, reviewed at Comments → Link Suggestions or on the term edit screen.
-- **🪪 Delegated Identity** — Delegate a term's description to an authoritative term on any peer WordPress site, matched by slug. Synced automatically; if the peer runs HyperTaxonomy with external link sharing enabled, identifier mappings sync too.
-- **📖 Shared Vocabularies** — Mirror individual terms, hierarchy branches, or full taxonomies from peer sites into your local vocabulary. Terms are created as needed, renamed when the remote renames, and kept in sync on a schedule.
-- **🌐 Related Posts from Peer Sites** — Fetch related posts from WordPress peer sites using shared terms as the matching key, scored and merged into one list; no plugin required on the peer. Discovers more peers through the sites you already follow (friend-of-a-friend, FOAF). The `[tconn_peer_browse]` topic browser lets visitors pick terms and see matching posts from this site and peers.
-- **📡 RSS/Atom Feeds** — Poll feeds, map local terms to feed categories, and merge feed posts with peer posts.
-- **🖥️ Export / Import** — JSON backup and restore of link type definitions, per-term identifiers, and delegated identity sources.
+- **External Identifiers** — Attach Wikidata IDs, GeoNames codes, LCSH headings, and 18 more built-in types (21 in all) to any term, with live autocomplete. Generates a "See also" section on term archives and powers cross-site term matching.
+- **Link Suggestions** — Visitors suggest external links from term archives; suggestions arrive as moderated comments, reviewed at Comments → Link Suggestions or on the term edit screen.
+- **Delegated Identity** — Delegate a term's description to an authoritative term on any peer WordPress site, matched by slug. Synced automatically; if the peer runs HyperTaxonomy with external link sharing enabled, identifier mappings sync too.
+- **Shared Vocabularies** — Mirror individual terms, hierarchy branches, or full taxonomies from peer sites into your local vocabulary. Terms are created as needed, renamed when the remote renames, and kept in sync on a schedule.
+- **Related Posts from Peer Sites** — Fetch related posts from WordPress peer sites using shared terms as the matching key, scored and merged into one list; no plugin required on the peer. Discovers more peers through the sites you already follow (friend-of-a-friend, FOAF). The `[tconn_peer_browse]` topic browser lets visitors pick terms and see matching posts from this site and peers.
+- **RSS/Atom Feeds** — Poll feeds, map local terms to feed categories, and merge feed posts with peer posts.
+- **Export / Import** — JSON backup and restore of link type definitions, per-term identifiers, and delegated identity sources.
 
 ## Requirements
 
