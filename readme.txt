@@ -105,7 +105,7 @@ TermConnect works on its own. When [HyperTaxonomy](https://wordpress.org/plugins
 * **Scored requests to HyperTaxonomy peers** — a peer that also runs HyperTaxonomy scores posts with its own search index, and can expand synonyms (`include_synonyms`) and included terms (`include_related`)
 * **Group mirroring** — mirror all members of a local Term Group from a peer in one step
 * **Peer discovery** — HyperTaxonomy peers report the peer connections of their terms, which friend-of-a-friend discovery follows
-* **🧩 External posts for other plugins** — TermConnect contributes peer-site and feed posts to HyperTaxonomy's external-posts API (the `htax_term_external_posts` filter), so any plugin can read them with `htax_get_term_external_posts()`; for example, WP-SKOS lists them as `foaf:Document` results. No configuration required
+* **External posts for other plugins** — TermConnect contributes peer-site and feed posts to HyperTaxonomy's external-posts API (the `htax_term_external_posts` filter), so any plugin can read them with `htax_get_term_external_posts()`; for example, WP-SKOS lists them as `foaf:Document` results. No configuration required
 * **Proximity search** — with As the Crow Flies too, PowerSearch's `near:` operators
 
 == Installation ==

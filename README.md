@@ -34,7 +34,7 @@ TermConnect works on its own. With [HyperTaxonomy](https://wordpress.org/plugins
 - **Scored requests to HyperTaxonomy peers**, which can also expand synonyms and included terms
 - **Group mirroring** — mirror all members of a local Term Group in one step
 - **Peer discovery** — HyperTaxonomy peers report the peer connections of their terms
-- **🧩 External posts for other plugins** — TermConnect contributes peer-site and feed posts and its identifier data to HyperTaxonomy's generic APIs, so integrations like WP-SKOS work without depending on TermConnect directly
+- **External posts for other plugins** — TermConnect contributes peer-site and feed posts and its identifier data to HyperTaxonomy's generic APIs, so integrations like WP-SKOS work without depending on TermConnect directly
 - **Proximity search and location-based peer term matching** with [As the Crow Flies](https://wordpress.org/plugins/as-the-crow-flies/) active too
 
 ## Shortcodes & Blocks
